@@ -11,15 +11,14 @@ Built as a mini project for **CBS 2383 Internet of Things** (Sem 5), with IoT se
 ## Screenshots
 
 ### Blynk dashboard
-![Blynk dashboard](screenshots/blynk-dashboard.png)
+<img width="1450" height="822" alt="blynk-dashboard" src="https://github.com/user-attachments/assets/a3ed7bf1-82a0-4a3b-9c32-dc108cf34335" />
 
 ### AquaPulse web dashboard
-![Web dashboard login](screenshots/web-dashboard-1.png)
-![Web dashboard live view](screenshots/web-dashboard-2.png)
-![Web dashboard](screenshots/web-dashboard-3.png)
+<img width="1920" height="1080" alt="web-dashboard-1" src="https://github.com/user-attachments/assets/f0d0a98f-483b-46e7-80e4-f1bed9fb655b" />
+<img width="1920" height="1080" alt="web-dashboard-2" src="https://github.com/user-attachments/assets/faaba484-1270-4e1c-a6df-010e25e29aea" />
+<img width="1920" height="1080" alt="web-dashboard-3" src="https://github.com/user-attachments/assets/c99d685c-0d6b-4e4f-b8d1-7729a04decc4" />
 
 ### Wokwi simulation
-![Wokwi simulation](screenshots/wokwi.png)
 
 ---
 
