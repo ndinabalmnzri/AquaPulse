@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AquaPulse | Smart Aquarium Monitoring System</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Fredoka:wght@700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:radial-gradient(900px 520px at 8% 6%,rgba(255,196,228,.5),transparent 62%),radial-gradient(820px 520px at 92% 28%,rgba(196,186,255,.45),transparent 62%),linear-gradient(180deg,#9AD9EE 0%,#BDE6F2 30%,#D7EEF3 62%,#F1F0E6 90%,#F6E9CF 100%);font-family:'Poppins',system-ui,sans-serif;color:#1B2F5E}
+.h2,.t,.big,.kn,.btn,.mb,.sev,.sc,.sw,.ss,.si{font-family:'Jua','Poppins',system-ui,sans-serif;font-weight:400!important}
+.h2,.t,.btn,.mb,.sev,.sc,.sw,.ss,.si{text-transform:lowercase}
+.pk,.vl{display:inline-block;font-family:'Fredoka','Jua',sans-serif;font-weight:700;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9)}
+.pk{background-image:linear-gradient(180deg,#FFE3F0 0%,#FFA9CF 42%,#F2679F 100%);filter:drop-shadow(0 4px 0 #C93F80) drop-shadow(0 10px 10px rgba(201,63,128,.35))}
+.vl{background-image:linear-gradient(180deg,#EDE6FF 0%,#B9A6FF 42%,#8265F0 100%);filter:drop-shadow(0 4px 0 #5E45C4) drop-shadow(0 10px 10px rgba(94,69,196,.35))}
+.card{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,.95);border-radius:28px;box-shadow:0 12px 32px rgba(60,130,170,.18);padding:22px;box-sizing:border-box}
+.pill{display:inline-block;padding:5px 14px;border-radius:999px;font-weight:900;font-size:13px}
+.ok{background:#D2F0E3;color:#1F5A47}
+.off{background:#E4EBEF;color:#3F505A}
+.lbl{font-size:14px;font-weight:800;color:#4A5A86}
+.h2{display:flex;align-items:center;gap:12px;margin:10px 0 -6px;font-size:26px;font-weight:900}
+.h2::before{content:"";width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#FF9DBB,#8C7BF0);box-shadow:0 0 0 6px rgba(140,123,240,.25)}
+.sub{margin:0;font-size:14px;font-weight:700;color:#2A3C74}
+.col{display:flex;flex-direction:column;gap:12px}
+.wrap{display:flex;flex-wrap:wrap;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.al{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:26px;border:1.5px solid;box-shadow:0 12px 26px rgba(60,130,170,.16)}
+.ah{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.ic{width:50px;height:50px;border-radius:18px;display:grid;place-items:center;flex:none}
+.c{background:linear-gradient(160deg,#FFFFFF,#FDE6E2);border-color:#F6C3BB;color:#7A2E2A}
+.c .ic{background:#F9C9C2}
+.w{background:linear-gradient(160deg,#FFFFFF,#FFF2DC);border-color:#F6D9A4;color:#6B4A12}
+.w .ic{background:#F9DDA8}
+.s{background:linear-gradient(160deg,#FFFFFF,#ECE7FB);border-color:#CFC5F2;color:#3F3578}
+.s .ic{background:#D6CCF6}
+.sev,.sc,.sw,.ss,.si{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.02em;color:#fff}
+.sev{margin-left:auto}
+.c .sev,.sc{background:#7A2E2A}
+.w .sev,.sw{background:#6B4A12}
+.s .sev,.ss{background:#3F3578}
+.si{background:#1F5A47}
+.t{font-size:21px;font-weight:900}
+.d{font-size:14px;font-weight:700;line-height:1.4}
+.big{font-size:40px;font-weight:900;line-height:1}
+.hrow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 0;border-top:2px dashed rgba(140,123,240,.3);flex-wrap:wrap;font-weight:700;font-size:15px}
+.btn{min-height:48px;border:0;border-radius:999px;font-family:inherit;font-weight:900;font-size:15px;padding:0 22px}
+.bp{background:linear-gradient(180deg,#FFB3CC,#FF8FB3);box-shadow:0 5px 0 #E8709A;color:#4A1F30}
+.bd{background:linear-gradient(180deg,#7B8CF0,#5568D8);box-shadow:0 5px 0 #3E4FB0;color:#FFFFFF}
+.bm{background:linear-gradient(180deg,#D8EFE0,#B9E0CB);box-shadow:0 5px 0 #9CCDB4;color:#1F4B36}
+.bar{height:12px;border-radius:999px;background:rgba(93,183,196,.25)}
+.bar i{display:block;height:12px;border-radius:999px;background:linear-gradient(90deg,#8FD3F4,#7B8CF0)}
+.kp{flex:1 1 220px;display:flex;align-items:center;gap:14px;padding:16px 20px}
+.kn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;flex:none}
+.fx{transform-box:fill-box;transform-origin:center}
+.swimv{animation:swimv 12s ease-in-out infinite}
+.bub{animation:rise 6s ease-in infinite}
+.sway{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+.fl{animation:fl 9s ease-in-out infinite}
+.mr{position:absolute;opacity:0;pointer-events:none}
+.mb{display:inline-block;margin:0 8px 12px 0;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.8);border:2px solid #BFE3E8;font-weight:900;font-size:14px;color:#1B2F5E;cursor:pointer}
+.mr:checked+.mb{background:#5568D8;border-color:#5568D8;color:#FFFFFF}
+.mr:focus-visible+.mb{outline:3px solid #8C7BD6;outline-offset:2px}
+.pg{display:flex;flex-direction:column;gap:24px}
+.pg2{display:none}
+#t2:checked ~ .pg1{display:none}
+#t2:checked ~ .pg2{display:flex}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:999px;background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.9);font-family:'Jua','Poppins',sans-serif;font-size:17px;color:#1B2F5E;cursor:pointer;text-transform:lowercase}
+#t1:checked ~ .tabs .tb1,#t2:checked ~ .tabs .tb2{background:#5568D8;border-color:#5568D8;color:#FFFFFF}
+#t1:focus-visible ~ .tabs .tb1,#t2:focus-visible ~ .tabs .tb2{outline:3px solid #8C7BD6;outline-offset:2px}
+.bdg{min-width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:#F9C9C2;color:#7A2E2A;font-size:13px}
+.fk-bad,.b-bad,.tint{display:none}
+#m2:checked ~ svg .fk-bad,#m2:checked ~ svg .b-bad,#m2:checked ~ svg .tint{display:inline}
+#m2:checked ~ svg .fk-ok,#m2:checked ~ svg .b-ok{display:none}
+.wv{display:none;fill:none;stroke:#FFFFFF;stroke-opacity:.55;stroke-width:3}
+.shake{transform-origin:340px 200px}
+#m2:checked ~ svg .shake{animation:shake .4s linear infinite}
+#m2:checked ~ svg .wv{display:inline;animation:wvm 1.2s linear infinite}
+#m2:checked ~ svg .swimv{animation-duration:3.5s!important}
+#m2:checked ~ svg .bub{animation-duration:2s!important}
+#m2:checked ~ svg .sway{animation-duration:.9s!important}
+#m2:checked ~ svg .tint{animation:flash 1s ease-in-out infinite}
+#m2:checked ~ svg .wob{animation:wob .22s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes swimv{0%{transform:translate(0,0) scaleX(1)}47%{transform:translate(var(--d),var(--y)) scaleX(1)}50%{transform:translate(var(--d),var(--y)) scaleX(-1)}97%{transform:translate(0,calc(var(--y) * -1)) scaleX(-1)}100%{transform:translate(0,0) scaleX(1)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-250px);opacity:0}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
+@keyframes shake{0%,100%{transform:translate(0,0) scale(1.03)}20%{transform:translate(-3px,2px) scale(1.03) rotate(-.4deg)}40%{transform:translate(3px,-2px) scale(1.03) rotate(.4deg)}60%{transform:translate(-2px,-3px) scale(1.03)}80%{transform:translate(2px,3px) scale(1.03) rotate(-.3deg)}}
+@keyframes wvm{to{transform:translateX(-80px)}}
+@keyframes flash{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.swimv,.bub,.sway,.fl,.shake,.wv,.tint,.wob{animation:none!important}}
+
+.warn{background:#FFE9BF;color:#6B4A12}
+.bad{background:#F9C9C2;color:#7A2E2A}
+.g{background:linear-gradient(160deg,#FFFFFF,#DDF3EA);border-color:#A9DCC8;color:#1F5A47}
+.g .sev,.si{background:#1F5A47}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.lg{position:fixed;inset:0;z-index:50;display:flex;background:#fff;overflow:auto}
+.lbrand{flex:0 0 54%;background:#1B2F5E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 8%}
+.lbrand .wm{font-family:'Fredoka','Jua',sans-serif;font-weight:700;font-size:56px;line-height:1.1;margin:0 0 18px}
+.lbrand h2{font-size:24px;line-height:1.3;margin:0 0 14px}
+.lbrand p{font-size:14px;line-height:1.6;color:#C9D6E8;margin:0;max-width:420px}
+.lbrand .ft{margin-top:44px;padding-top:14px;border-top:1px solid #3A5A85;font-size:12px;color:#A9BBD4;width:70%}
+.lform{flex:1;display:grid;place-items:center;padding:32px}
+@media(max-width:760px){.lg{flex-direction:column}.lbrand{flex:none;padding:32px 24px}.lbrand .wm{font-size:40px;margin-bottom:16px}.lbrand .ft{margin-top:20px}}
+.lg[hidden]{display:none}
+.lc{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
+.in{width:100%;box-sizing:border-box;min-height:48px;border-radius:14px;border:2px solid #BFE3E8;background:#FFFFFF;padding:0 14px;font-family:inherit;font-size:16px;color:#1B2F5E}
+.in:focus-visible{outline:3px solid #8C7BD6;outline-offset:2px}
+.er{min-height:22px;margin:0;font-weight:600;color:#7A2E2A}
+.ts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1B2F5E;color:#FFFFFF;padding:12px 22px;border-radius:999px;z-index:60;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.ts.on{opacity:1}
+[hidden]{display:none!important}
+
+.lbrand{position:relative;overflow:hidden}
+.lbrand>*:not(.decor){position:relative;z-index:1}
+.decor{position:absolute!important;inset:0;width:100%;height:100%;pointer-events:none}
+.pen{width:170px;height:170px;margin-bottom:18px;padding:16px;border-radius:50%;background:radial-gradient(circle,rgba(191,227,242,.35),rgba(191,227,242,.08));animation:bob 3.5s ease-in-out infinite}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13px;color:#fff}
+.dr{animation:drift 7s ease-in-out infinite alternate}.dr2{animation-duration:9s;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes drift{to{transform:translateX(26px)}}
+@media(max-width:760px){.pen{width:110px;height:110px;padding:10px}.chips{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.pen,.dr{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<defs>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8F3F8"/><stop offset="1" stop-color="#7FC6D9"/></linearGradient>
+<radialGradient id="bf" cx="0.5" cy="0.45" r="0.55"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.05"/><stop offset="0.7" stop-color="#BFE5F8" stop-opacity="0.25"/><stop offset="1" stop-color="#5FB4E6" stop-opacity="0.45"/></radialGradient>
+<g id="bb"><circle r="50" fill="url(#bf)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/><ellipse cx="-17" cy="-20" rx="12" ry="7" fill="#FFFFFF" fill-opacity="0.85" transform="rotate(-35 -17 -20)"/><path d="M-30 26 A36 36 0 0 0 28 28" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<linearGradient id="water2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9F2F7"/><stop offset="0.55" stop-color="#B0DFEA"/><stop offset="1" stop-color="#8FCCDD"/></linearGradient>
+<radialGradient id="pr" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C5D5E8"/></radialGradient>
+<g id="spk"><path d="M0 -8L2 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#FFFFFF"/></g>
+<g id="val"><path d="M-10 0C-18 -50 -2 -90 -12 -150C2 -92 -8 -50 -2 0Z" fill="#8FD6A8"/><path d="M-2 0C-6 -40 10 -80 4 -120C14 -80 2 -40 6 0Z" fill="#A9E3BC"/><path d="M6 0C10 -50 26 -80 20 -130C32 -84 16 -50 14 0Z" fill="#8FD6A8"/><path d="M12 0C22 -34 38 -56 40 -96C46 -56 28 -30 20 0Z" fill="#A9E3BC"/></g>
+<g id="sword"><path transform="rotate(-50)" d="M0 0C-14 -30 -10 -62 0 -78C10 -62 14 -30 0 0Z" fill="#7FD1A0"/><path transform="rotate(-25)" d="M0 0C-14 -30 -10 -62 0 -78C10 -62 14 -30 0 0Z" fill="#9BDDB4"/><path d="M0 0C-14 -30 -10 -62 0 -78C10 -62 14 -30 0 0Z" fill="#7FD1A0"/><path transform="rotate(25)" d="M0 0C-14 -30 -10 -62 0 -78C10 -62 14 -30 0 0Z" fill="#9BDDB4"/><path transform="rotate(50)" d="M0 0C-14 -30 -10 -62 0 -78C10 -62 14 -30 0 0Z" fill="#7FD1A0"/></g>
+<g id="wood"><path d="M-70 0C-60 -30 -30 -44 0 -40C30 -36 46 -56 70 -50C60 -36 40 -26 20 -22C40 -18 54 -8 64 0Z" fill="#D1AE88"/><path d="M-30 -36C-34 -54 -22 -66 -12 -72" stroke="#D1AE88" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-40 -14C-14 -26 12 -22 36 -34" stroke="#BA946C" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"/></g>
+<g id="castle"><rect x="-40" y="-60" width="80" height="60" rx="3" fill="#F9D6E4"/><rect x="-54" y="-84" width="26" height="84" fill="#F4C3D8"/><rect x="28" y="-84" width="26" height="84" fill="#F4C3D8"/><path d="M-58 -84L-41 -112L-24 -84Z" fill="#C9B8F2"/><path d="M24 -84L41 -112L58 -84Z" fill="#C9B8F2"/><path d="M-12 0V-24a12 12 0 0 1 24 0V0Z" fill="#8C94B8"/><circle cx="-41" cy="-60" r="5" fill="#FFF3D6"/><circle cx="41" cy="-60" r="5" fill="#FFF3D6"/></g>
+<g id="rock"><path d="M-30 0C-34 -22 -16 -34 4 -32C24 -34 36 -16 32 0Z" fill="#C9CFE4"/><path d="M-14 -18C-8 -24 2 -26 10 -22" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="moss"><circle r="10" fill="#8FD6A8"/><circle cx="-3" cy="-3" r="2" fill="#B9EBC8"/><circle cx="3" cy="2" r="1.6" fill="#B9EBC8"/></g>
+<g id="heater"><rect x="-6" y="0" width="12" height="190" rx="6" fill="#FFFFFF" fill-opacity="0.45" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2"/><rect x="-6" y="0" width="12" height="24" rx="6" fill="#B9A6FF"/><circle cx="0" cy="12" r="3" fill="#FF8FA0"/></g>
+<g id="kfish"><path d="M-34 0C-52 -26 -78 -30 -80 -12C-72 -4 -72 4 -80 12C-78 30 -52 26 -34 0Z" style="fill: var(--t)"/><path d="M-40 0C-54 -10 -66 -14 -74 -10M-40 2C-54 4 -66 6 -74 10" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-6 -34C-6 -58 22 -60 26 -36Z" style="fill: var(--t)"/><ellipse rx="44" ry="40" style="fill: var(--b)"/><ellipse cx="6" cy="20" rx="28" ry="14" style="fill: var(--l)"/><ellipse cx="-10" cy="-24" rx="16" ry="6" transform="rotate(-20 -10 -24)" fill="#FFFFFF" fill-opacity="0.6"/><path d="M-4 12C-24 6 -30 26 -14 28C-6 28 0 20 -4 12Z" style="fill: var(--t)" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.5"/><circle cx="-18" cy="-4" r="2.4" fill="#FFFFFF" fill-opacity="0.55"/><circle cx="-8" cy="-10" r="1.8" fill="#FFFFFF" fill-opacity="0.55"/></g>
+<g id="kbetta"><path d="M-30 0C-56 -44 -104 -40 -100 -6C-108 0 -108 6 -100 10C-104 44 -56 44 -30 0Z" style="fill: var(--t)" fill-opacity="0.9"/><path d="M-36 0C-62 -20 -86 -22 -98 -8M-36 0C-66 0 -88 0 -102 2M-36 0C-62 20 -86 22 -98 10" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2" fill="none"/><path d="M-6 -20C-2 -46 26 -44 28 -18Z" style="fill: var(--t)"/><path d="M-4 20C-10 46 22 44 24 18Z" style="fill: var(--t)"/><ellipse rx="38" ry="23" style="fill: var(--b)"/><ellipse cx="4" cy="-12" rx="18" ry="5" fill="#FFFFFF" fill-opacity="0.5"/><ellipse cx="4" cy="12" rx="20" ry="8" style="fill: var(--l)"/></g>
+<g id="kdisc"><path d="M-8 -30C-16 -70 20 -74 24 -28Z" style="fill: var(--t)"/><path d="M-8 30C-16 70 20 74 24 28Z" style="fill: var(--t)"/><path d="M-28 -8C-54 -16 -54 16 -28 8Z" style="fill: var(--t)"/><circle r="35" style="fill: var(--b)"/><path d="M-8 -34C-16 -10 -16 10 -8 34M10 -34C4 -10 4 10 10 34" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="6" fill="none"/><ellipse cx="-8" cy="-22" rx="14" ry="5" transform="rotate(-25 -8 -22)" fill="#FFFFFF" fill-opacity="0.6"/></g>
+<g id="kguppy"><path d="M-16 0C-40 -26 -64 -18 -60 0C-64 18 -40 26 -16 0Z" style="fill: var(--t)"/><circle cx="-42" cy="-4" r="2.6" fill="#FFFFFF" fill-opacity="0.75"/><circle cx="-50" cy="5" r="2.2" fill="#FFFFFF" fill-opacity="0.75"/><ellipse rx="22" ry="13" style="fill: var(--b)"/><ellipse cx="-2" cy="-7" rx="10" ry="3" fill="#FFFFFF" fill-opacity="0.5"/></g>
+<g id="cory"><path d="M-24 0L-36 -9V9Z" style="fill: var(--t)"/><ellipse rx="26" ry="13" style="fill: var(--b)"/><path d="M-6 -12L4 -22L10 -12Z" style="fill: var(--t)"/><path d="M26 4Q34 8 32 14M24 6Q30 12 26 16" stroke="#B9946C" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-8" cy="-2" r="1.6" fill="#B9946C" fill-opacity="0.6"/><circle cx="0" cy="3" r="1.6" fill="#B9946C" fill-opacity="0.6"/></g>
+<g id="fo"><circle cx="40" cy="-8" r="11" fill="#1B2F5E"/><circle cx="44" cy="-12" r="4.2" fill="#FFFFFF"/><circle cx="36" cy="-3" r="2" fill="#FFFFFF"/><circle cx="54" cy="12" r="8" fill="#FF9DBB" fill-opacity="0.6"/><path d="M56 7Q59 13 63 8" stroke="#B5685A" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="fw"><circle cx="40" cy="-8" r="11" fill="#1B2F5E"/><circle cx="44" cy="-12" r="4.2" fill="#FFFFFF"/><circle cx="37" cy="-2" r="2.2" fill="#FFFFFF"/><path d="M48 6C53 12 53 16 48 19C43 16 43 12 48 6Z" fill="#8FD8F0"/><path d="M62 -44C70 -32 70 -26 62 -22C54 -26 54 -32 62 -44Z" fill="#8FCFD6"/><path d="M62 14Q58 8 54 14Q50 20 46 14" stroke="#B5685A" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="kelp"><path d="M-6 0C-22 -40 10 -70 -4 -120C14 -70 -14 -40 6 0Z" fill="#7DCDA3"/></g>
+<g id="coral"><path d="M0 0V-36M0 -20L-14 -34M0 -26L14 -42M-14 -34V-46M14 -42V-54" stroke="#F58FB0" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<g id="flw"><path d="M0 0V-26" stroke="#7DCDA3" stroke-width="4" stroke-linecap="round"/><g transform="translate(0 -30)"><circle cx="0" cy="-9" r="7" fill="#FFB3D1"/><circle cx="8.6" cy="-2.8" r="7" fill="#FFB3D1"/><circle cx="5.3" cy="7.3" r="7" fill="#FFB3D1"/><circle cx="-5.3" cy="7.3" r="7" fill="#FFB3D1"/><circle cx="-8.6" cy="-2.8" r="7" fill="#FFB3D1"/><circle r="5" fill="#FFF1A8"/></g></g>
+<g id="star"><path d="M0 -20L6 -6L21 -6L9 3L13 18L0 9L-13 18L-9 3L-21 -6L-6 -6Z" fill="#FFD84D" stroke="#F2B21F" stroke-width="2" stroke-linejoin="round"/><circle r="2" fill="#F2B21F" fill-opacity="0.7"/></g>
+<g id="pearl"><circle r="11" fill="url(#pr)"/></g>
+<g id="shell"><path d="M-26 0C-26 -26 26 -26 26 0Z" fill="#FBEFE6" stroke="#E3C9BB" stroke-width="2"/><path d="M0 0V-22M-12 0L-15 -18M12 0L15 -18" stroke="#E3C9BB" stroke-width="2"/></g>
+</defs>
+</svg>
+<div class="lg" id="login">
+<section class="lbrand">
+<svg class="decor" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g transform="translate(36 800) scale(1.3)"><use href="#kelp"/></g><g transform="translate(78 800) scale(.9)"><use href="#kelp"/></g>
+<g transform="translate(548 800) scale(1.4)"><use href="#kelp"/></g><g transform="translate(512 800) scale(.8)"><use href="#kelp"/></g>
+<g transform="translate(90 120) scale(.5)"><use href="#kfish" class="dr" style="--t:#FFB46B;--b:#FF9F43"/></g>
+<g transform="translate(500 210) scale(-.38 .38)"><use href="#kbetta" class="dr dr2" style="--t:#F06BA0;--b:#D94F86"/></g>
+<g transform="translate(110 640) scale(.9)"><use href="#kguppy" class="dr dr2" style="--t:#8C7BD6;--b:#6FD0E0"/></g>
+<g transform="translate(470 560) scale(-.55 .55)"><use href="#kfish" class="dr" style="--t:#6FD0E0;--b:#4FB8D8"/></g>
+<g transform="translate(540 70) scale(.22)"><use href="#bb"/></g><g transform="translate(50 340) scale(.16)"><use href="#bb"/></g>
+<g transform="translate(560 420) scale(.28)"><use href="#bb"/></g><g transform="translate(40 470) scale(.2)"><use href="#bb"/></g>
+<g transform="translate(300 40) scale(.14)"><use href="#bb"/></g><g transform="translate(330 770) scale(.18)"><use href="#bb"/></g>
+</svg>
+<div class="pen"><svg viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="AquaPulse logo: a little penguin wearing a pufferfish hat">
+<ellipse cx="22" cy="82" rx="10" ry="20" transform="rotate(18 22 82)" fill="#5C6B8C"/>
+<ellipse cx="98" cy="82" rx="10" ry="20" transform="rotate(-18 98 82)" fill="#5C6B8C"/>
+<ellipse cx="60" cy="80" rx="34" ry="32" fill="#6E7FA8"/>
+<ellipse cx="60" cy="88" rx="22" ry="23" fill="#FFF6E4" stroke="#FFD9A0" stroke-width="3"/>
+<ellipse cx="46" cy="112" rx="12" ry="6" fill="#FFB46B"/><ellipse cx="74" cy="112" rx="12" ry="6" fill="#FFB46B"/>
+<path d="M26 40 L8 28 L12 42 L8 54 Z" fill="#BFE3F2" stroke="#8FC6DF" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="60" cy="42" rx="36" ry="27" fill="#BFE3F2" stroke="#8FC6DF" stroke-width="2.5"/>
+<path d="M44 18 Q52 6 62 16" fill="#BFE3F2" stroke="#8FC6DF" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="90" cy="34" r="5" fill="#FFFFFF" stroke="#8FC6DF" stroke-width="1.5"/><circle cx="91" cy="34" r="2.2" fill="#1B2F5E"/>
+<ellipse cx="58" cy="52" rx="20" ry="17" fill="#6E7FA8"/>
+<circle cx="50" cy="50" r="4" fill="#FFFFFF"/><circle cx="66" cy="50" r="4" fill="#FFFFFF"/><circle cx="51" cy="50.5" r="2" fill="#1B2F5E"/><circle cx="67" cy="50.5" r="2" fill="#1B2F5E"/>
+<ellipse cx="58" cy="58" rx="6" ry="4" fill="#FF9FB5"/>
+<circle cx="42" cy="58" r="3" fill="#FFB3CC" fill-opacity="0.8"/><circle cx="74" cy="58" r="3" fill="#FFB3CC" fill-opacity="0.8"/>
+<path d="M104 18 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFD84D"/>
+</svg></div>
+<div class="wm">aqua<span style="color:#F06BA0">pulse</span></div>
+<h2>Smart Aquarium Monitoring and Care Alert</h2>
+<p>Live water temperature, pH and water level from the tank, with automatic alerts and a feeding control. Data travels over an encrypted TLS connection, and only authorised users can sign in.</p>
+<div class="chips"><span>🌡️ Temperature</span><span>💧 pH</span><span>🐟 Feeding alert</span></div>
+<div class="ft">CBS 2383 Internet of Things &nbsp;·&nbsp; German-Malaysian Institute</div>
+</section>
+<section class="lform">
+<form class="lc" id="loginForm" autocomplete="off">
+<h1 style="margin: 0; font-size: 24px; color: #1B2F5E">Sign in</h1>
+<p class="sub" style="margin: 0 0 6px">Access is restricted to authorised users.</p>
+<label class="lbl" for="user">username</label>
+<input class="in" id="user" name="user" type="text" autocomplete="username" required>
+<label class="lbl" for="pass">password</label>
+<input class="in" id="pass" name="pass" type="password" autocomplete="current-password" required>
+<p class="er" id="loginErr" role="alert"></p>
+<button type="submit" class="btn bd" id="loginBtn">connect</button>
+<p class="sub" style="margin: 6px 0 0; font-size: 13px">Need an account? Ask the system administrator to add you.</p>
+</form>
+</section>
+</div>
+<div style="position: relative; overflow: hidden; min-height: 100vh">
+<svg viewBox="0 0 1280 2300" preserveAspectRatio="xMidYMin slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+<g transform="translate(90 220) scale(1.5)"><use href="#bb" class="fl fx" style="animation-delay: 0s"/></g>
+<g transform="translate(1190 160) scale(1.1)"><use href="#bb" class="fl fx" style="animation-delay: -3s"/></g>
+<g transform="translate(40 640) scale(0.8)"><use href="#bb" class="fl fx" style="animation-delay: -5s"/></g>
+<g transform="translate(1230 700) scale(1.7)"><use href="#bb" class="fl fx" style="animation-delay: -2s"/></g>
+<g transform="translate(150 1100) scale(1.2)"><use href="#bb" class="fl fx" style="animation-delay: -6s"/></g>
+<g transform="translate(1170 1350) scale(0.9)"><use href="#bb" class="fl fx" style="animation-delay: -4s"/></g>
+<g transform="translate(60 1600) scale(1.6)"><use href="#bb" class="fl fx" style="animation-delay: -1s"/></g>
+<g transform="translate(1220 1900) scale(1.3)"><use href="#bb" class="fl fx" style="animation-delay: -7s"/></g>
+<g transform="translate(860 70) scale(0.6)"><use href="#bb" class="fl fx" style="animation-delay: -8s"/></g>
+<g transform="translate(200 2000) scale(1)"><use href="#bb" class="fl fx" style="animation-delay: -3s"/></g>
+<g transform="translate(1100 420) scale(0.7)"><use href="#bb" class="fl fx" style="animation-delay: -2s"/></g>
+<g transform="translate(120 860) scale(0.55)"><use href="#bb" class="fl fx" style="animation-delay: -6s"/></g>
+<g transform="translate(1150 1050) scale(1.1)"><use href="#bb" class="fl fx" style="animation-delay: -1s"/></g>
+<g transform="translate(100 1350) scale(0.7)"><use href="#bb" class="fl fx" style="animation-delay: -5s"/></g>
+<g transform="translate(1200 1620) scale(0.6)"><use href="#bb" class="fl fx" style="animation-delay: -3s"/></g>
+<g transform="translate(1060 2120) scale(1.4)"><use href="#bb" class="fl fx" style="animation-delay: -4s"/></g>
+<g transform="translate(560 34)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"><path d="M0 34 C6 8 56 2 84 18 C94 24 100 16 108 6 C110 20 106 32 96 38 C70 56 12 58 0 34 Z"/><path d="M8 46 C24 54 44 54 60 48"/><circle cx="26" cy="30" r="2" fill="#FFFFFF"/><path d="M48 4 C48 -6 42 -10 38 -14 M48 4 C52 -6 58 -10 62 -14"/></g>
+<g transform="translate(1196 520)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" opacity="0.9"><path d="M0 -22 L6 -7 L22 -7 L9 3 L14 19 L0 9 L-14 19 L-9 3 L-22 -7 L-6 -7 Z"/></g>
+<g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85"><path d="M30 1480 q10 -8 20 0 t20 0 t20 0"/><circle cx="1130" cy="980" r="5"/><circle cx="1150" cy="960" r="3"/><circle cx="90" cy="960" r="4"/></g>
+<g transform="translate(70 460)" class="fl fx"><path d="M-24 0 A24 22 0 0 1 24 0 Z" fill="#5DA9E9"/><path d="M-16 2 q-4 14 0 26 M-6 2 q4 16 0 30 M6 2 q-4 16 0 28 M16 2 q4 14 0 24" stroke="#5DA9E9" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-8" cy="-8" r="3" fill="#FFFFFF" fill-opacity="0.8"/></g>
+</svg>
+<svg viewBox="0 0 1280 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 280px; pointer-events: none">
+<path d="M0 170 Q260 110 520 160 T1040 140 T1280 150 V280 H0 Z" fill="#8FC9C4" fill-opacity="0.55"/>
+<path d="M0 190 Q320 150 640 186 T1280 170 V280 H0 Z" fill="#EEDFC0"/>
+<path d="M0 225 Q400 195 800 222 T1280 212 V280 H0 Z" fill="#F8EFD9"/>
+<g transform="translate(60 214) scale(1.8)"><use href="#kelp" class="sway fx"/></g>
+<g transform="translate(130 216) scale(1.3)"><use href="#kelp" class="sway fx" style="animation-delay: -1.5s"/></g>
+<g transform="translate(1190 214) scale(1.9)"><use href="#kelp" class="sway fx" style="animation-delay: -2s"/></g>
+<g transform="translate(1240 216) scale(1.4)"><use href="#kelp" class="sway fx" style="animation-delay: -3s"/></g>
+<g transform="translate(300 208) scale(1.6)"><use href="#coral"/></g>
+<g transform="translate(980 206) scale(1.4)"><use href="#coral"/></g>
+<g transform="translate(420 212) scale(1.2)"><use href="#flw"/></g>
+<g transform="translate(462 216) scale(1)"><use href="#flw"/></g>
+<g transform="translate(880 210) scale(1.1)"><use href="#flw"/></g>
+<g transform="translate(240 250) scale(1.1)"><use href="#star"/></g>
+<g transform="translate(760 258) scale(1)"><use href="#star"/></g>
+<g transform="translate(560 254) scale(1)"><use href="#pearl"/></g>
+<g transform="translate(586 260) scale(0.8)"><use href="#pearl"/></g>
+<g transform="translate(650 252) scale(1.1)"><use href="#shell"/></g>
+</svg>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 36px 24px 240px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<div style="display: flex; align-items: center; gap: 16px">
+<svg viewBox="0 0 120 120" width="92" height="92" role="img" aria-label="AquaPulse logo: a little penguin wearing a pufferfish hat">
+<ellipse cx="22" cy="82" rx="10" ry="20" transform="rotate(18 22 82)" fill="#5C6B8C"/>
+<ellipse cx="98" cy="82" rx="10" ry="20" transform="rotate(-18 98 82)" fill="#5C6B8C"/>
+<ellipse cx="60" cy="80" rx="34" ry="32" fill="#6E7FA8"/>
+<ellipse cx="60" cy="88" rx="22" ry="23" fill="#FFF6E4" stroke="#FFD9A0" stroke-width="3"/>
+<ellipse cx="46" cy="112" rx="12" ry="6" fill="#FFB46B"/><ellipse cx="74" cy="112" rx="12" ry="6" fill="#FFB46B"/>
+<path d="M26 40 L8 28 L12 42 L8 54 Z" fill="#BFE3F2" stroke="#8FC6DF" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="60" cy="42" rx="36" ry="27" fill="#BFE3F2" stroke="#8FC6DF" stroke-width="2.5"/>
+<path d="M44 18 Q52 6 62 16" fill="#BFE3F2" stroke="#8FC6DF" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="90" cy="34" r="5" fill="#FFFFFF" stroke="#8FC6DF" stroke-width="1.5"/><circle cx="91" cy="34" r="2.2" fill="#1B2F5E"/>
+<ellipse cx="58" cy="52" rx="20" ry="17" fill="#6E7FA8"/>
+<circle cx="50" cy="50" r="4" fill="#FFFFFF"/><circle cx="66" cy="50" r="4" fill="#FFFFFF"/><circle cx="51" cy="50.5" r="2" fill="#1B2F5E"/><circle cx="67" cy="50.5" r="2" fill="#1B2F5E"/>
+<ellipse cx="58" cy="58" rx="6" ry="4" fill="#FF9FB5"/>
+<circle cx="42" cy="58" r="3" fill="#FFB3CC" fill-opacity="0.8"/><circle cx="74" cy="58" r="3" fill="#FFB3CC" fill-opacity="0.8"/>
+<path d="M104 18 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFD84D"/>
+</svg>
+<div>
+<h1 style="margin: 0; display: inline-block; padding: 4px 24px 8px; border-radius: 999px; background: rgba(255,255,255,0.6); font-family: 'Fredoka', 'Jua', sans-serif; font-weight: 700; font-size: 50px; line-height: 1.15; letter-spacing: 0.01em; text-transform: lowercase"><span style="color: #4A78DC">aqua</span><span style="color: #D94F86">pulse</span></h1>
+<p class="sub" style="font-size: 16px; margin: 6px 0 0 14px">smart aquarium monitoring system</p>
+</div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<span id="demoPill" class="pill warn" style="padding: 9px 18px; font-size: 14px" hidden>Demo mode</span>
+<span id="conn" class="pill off" style="padding: 9px 18px; font-size: 14px">Waiting for data</span>
+<span id="role" class="pill" style="padding: 9px 18px; font-size: 14px; background: #E4DEFA; color: #3F3578">Role: viewer</span>
+<button type="button" id="btnOut" class="pill" style="padding: 9px 18px; font-size: 14px; border: 0; cursor: pointer; background: #FFFFFF; color: #1B2F5E; font-family: inherit">log out</button>
+</div>
+</div>
+<input class="mr" type="radio" name="page" id="t1" checked><input class="mr" type="radio" name="page" id="t2">
+<div class="tabs"><label class="tb tb1" for="t1">live dashboard</label><label class="tb tb2" for="t2">alerts <span class="bdg" id="tabBadge" style="display: none">0</span></label></div>
+<div class="pg pg1">
+<div class="wrap" style="gap: 18px">
+<div class="card kp"><div class="kn" id="kc-n" style="background: #D2F0E3; color: #1F5A47">0</div><div><div class="t">Critical</div><div class="d" id="kc-d"></div></div></div>
+<div class="card kp"><div class="kn" id="kw-n" style="background: #F9DDA8; color: #6B4A12">0</div><div><div class="t">Warning</div><div class="d" id="kw-d"></div></div></div>
+<div class="card kp"><div class="kn" id="ks-n" style="background: #D6CCF6; color: #3F3578">0</div><div><div class="t">Security</div><div class="d" id="ks-d"></div></div></div>
+</div>
+<div class="wrap">
+<div class="card" style="flex: 2 1 560px; padding: 16px">
+<input class="mr" type="radio" name="mood" id="m1" checked><label class="mb" for="m1">Normal</label><input class="mr" type="radio" name="mood" id="m2"><label class="mb" for="m2">Alert</label>
+<svg viewBox="0 0 680 400" width="100%" role="img" aria-label="Home aquarium with cute pet fish (fancy goldfish, betta, disc fish, guppies and corydoras), aquatic plants, driftwood, a castle and pastel gravel. In alert mode every fish looks worried." style="display: block; border-radius: 22px">
+<rect width="680" height="400" fill="url(#water2)"/>
+<g class="shake">
+<path class="wv" d="M-80 70 q20 -16 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+<path class="wv" d="M-80 160 q20 -16 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+<path class="wv" d="M-80 250 q20 -16 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+<polygon points="110,0 190,0 130,400 30,400" fill="#FFFFFF" fill-opacity="0.18"/>
+<polygon points="380,0 440,0 360,400 290,400" fill="#FFFFFF" fill-opacity="0.12"/>
+<rect class="tint" width="680" height="400" fill="#F58F80" fill-opacity="0.16"/>
+<g transform="translate(44 356) scale(1.1)"><use href="#val" class="sway fx"/></g>
+<g transform="translate(84 358) scale(0.8)"><use href="#val" class="sway fx" style="animation-delay: -1.5s"/></g>
+<g transform="translate(130 356) scale(1.1)"><use href="#sword"/></g>
+<g transform="translate(300 356) scale(1.2)"><use href="#wood"/></g>
+<g transform="translate(510 356) scale(1)"><use href="#castle"/></g>
+<g transform="translate(586 356) scale(1)"><use href="#val" class="sway fx" style="animation-delay: -2.5s"/></g>
+<g transform="translate(560 358) scale(0.9)"><use href="#sword"/></g>
+<g transform="translate(654 120) scale(1)"><use href="#heater"/></g>
+<g transform="translate(170 240)"><g class="swimv fx" style="--d: 180px; --y: -14px; animation-duration: 9s; animation-delay: 0s"><g transform="scale(1.0)" style="--b: #FFB894; --l: #FFE3D2; --t: #FFC9AE"><g class="wob fx"><use href="#kfish"/><use class="fk-ok" href="#fo" transform="translate(-15.2 -1.4) scale(0.83)"/><use class="fk-bad" href="#fw" transform="translate(-15.2 -1.4) scale(0.83)"/></g></g></g></g>
+<g transform="translate(420 200)"><g class="swimv fx" style="--d: 120px; --y: -8px; animation-duration: 11s; animation-delay: -3s"><g transform="scale(0.8)" style="--b: #FFB6CF; --l: #FFE0EC; --t: #FFC9DD"><g class="wob fx"><use href="#kfish"/><use class="fk-ok" href="#fo" transform="translate(-15.2 -1.4) scale(0.83)"/><use class="fk-bad" href="#fw" transform="translate(-15.2 -1.4) scale(0.83)"/></g></g></g></g>
+<g transform="translate(80 120)"><g class="swimv fx" style="--d: 220px; --y: -10px; animation-duration: 15s; animation-delay: -6s"><g transform="scale(0.65)" style="--b: #FFE49A; --l: #FFF3C8; --t: #FFEDB0"><g class="wob fx"><use href="#kfish"/><use class="fk-ok" href="#fo" transform="translate(-15.2 -1.4) scale(0.83)"/><use class="fk-bad" href="#fw" transform="translate(-15.2 -1.4) scale(0.83)"/></g></g></g></g>
+<g transform="translate(260 100)"><g class="swimv fx" style="--d: 120px; --y: -8px; animation-duration: 13s; animation-delay: -8s"><g transform="scale(0.6)" style="--b: #CDBDF7; --l: #E8E0FC; --t: #DCCFFB"><g class="wob fx"><use href="#kfish"/><use class="fk-ok" href="#fo" transform="translate(-15.2 -1.4) scale(0.83)"/><use class="fk-bad" href="#fw" transform="translate(-15.2 -1.4) scale(0.83)"/></g></g></g></g>
+<g transform="translate(330 285)"><g class="swimv fx" style="--d: 110px; --y: 6px; animation-duration: 12s; animation-delay: -5s"><g transform="scale(0.55)" style="--b: #B8E8D0; --l: #E1F6EC; --t: #CDEFE0"><g class="wob fx"><use href="#kfish"/><use class="fk-ok" href="#fo" transform="translate(-15.2 -1.4) scale(0.83)"/><use class="fk-bad" href="#fw" transform="translate(-15.2 -1.4) scale(0.83)"/></g></g></g></g>
+<g transform="translate(300 160)"><g class="swimv fx" style="--d: 130px; --y: -12px; animation-duration: 12s; animation-delay: -4s"><g transform="scale(0.9)" style="--b: #9CC4F7; --l: #D6E7FD; --t: #BCD6FF"><g class="wob fx"><use href="#kbetta"/><use class="fk-ok" href="#fo" transform="translate(-2 1.4) scale(0.55)"/><use class="fk-bad" href="#fw" transform="translate(-2 1.4) scale(0.55)"/></g></g></g></g>
+<g transform="translate(500 150)"><g class="swimv fx" style="--d: 80px; --y: 8px; animation-duration: 14s; animation-delay: -7s"><g transform="scale(0.7)" style="--b: #E3A8DD; --l: #F6D9F2; --t: #F0C6EC"><g class="wob fx"><use href="#kbetta"/><use class="fk-ok" href="#fo" transform="translate(-2 1.4) scale(0.55)"/><use class="fk-bad" href="#fw" transform="translate(-2 1.4) scale(0.55)"/></g></g></g></g>
+<g transform="translate(80 300)"><g class="swimv fx" style="--d: 130px; --y: -6px; animation-duration: 13s; animation-delay: -2s"><g transform="scale(0.8)" style="--b: #FFF1E0; --t: #F6C9A8"><g class="wob fx"><use href="#kdisc"/><use class="fk-ok" href="#fo" transform="translate(-12.8 -1) scale(0.62)"/><use class="fk-bad" href="#fw" transform="translate(-12.8 -1) scale(0.62)"/></g></g></g></g>
+<g transform="translate(60 60)"><g class="swimv fx" style="--d: 230px; --y: 8px; animation-duration: 14s; animation-delay: -9s"><g transform="scale(0.9)" style="--b: #FFE6C9; --t: #FFA9CF"><g class="wob fx"><use href="#kguppy"/><use class="fk-ok" href="#fo" transform="translate(-6 0.8) scale(0.35)"/><use class="fk-bad" href="#fw" transform="translate(-6 0.8) scale(0.35)"/></g></g></g></g>
+<g transform="translate(330 60)"><g class="swimv fx" style="--d: 60px; --y: -4px; animation-duration: 12s; animation-delay: -1s"><g transform="scale(0.8)" style="--b: #FFF0D6; --t: #8FD8F0"><g class="wob fx"><use href="#kguppy"/><use class="fk-ok" href="#fo" transform="translate(-6 0.8) scale(0.35)"/><use class="fk-bad" href="#fw" transform="translate(-6 0.8) scale(0.35)"/></g></g></g></g>
+<g transform="translate(200 338)"><g class="swimv fx" style="--d: 200px; --y: 0px; animation-duration: 16s; animation-delay: -4s"><g transform="scale(0.8)" style="--b: #E7D3BE; --t: #D8C0A8"><g class="wob fx"><use href="#cory"/><use class="fk-ok" href="#fo" transform="translate(-4 0.2) scale(0.4)"/><use class="fk-bad" href="#fw" transform="translate(-4 0.2) scale(0.4)"/></g></g></g></g>
+<g transform="translate(470 342)"><g class="swimv fx" style="--d: 120px; --y: 0px; animation-duration: 18s; animation-delay: -9s"><g transform="scale(0.7)" style="--b: #F1DCCB; --t: #E0C7B3"><g class="wob fx"><use href="#cory"/><use class="fk-ok" href="#fo" transform="translate(-4 0.2) scale(0.4)"/><use class="fk-bad" href="#fw" transform="translate(-4 0.2) scale(0.4)"/></g></g></g></g>
+<g transform="translate(250 40)"><use href="#spk"/></g>
+<g transform="translate(470 150)"><use href="#spk"/></g>
+<g transform="translate(610 300)"><use href="#spk"/></g>
+<g transform="translate(40 250)"><use href="#spk"/></g>
+<path d="M0 350Q170 342 340 348T680 344V400H0Z" fill="#F3E6D0"/>
+<ellipse cx="337" cy="367" rx="14" ry="5" fill="#F9C9D9"/><ellipse cx="554" cy="364" rx="13" ry="5" fill="#FFFFFF"/><ellipse cx="225" cy="360" rx="9" ry="8" fill="#D9CFF7"/><ellipse cx="77" cy="373" rx="9" ry="8" fill="#F9C9D9"/><ellipse cx="585" cy="365" rx="11" ry="5" fill="#FFFFFF"/><ellipse cx="605" cy="383" rx="8" ry="6" fill="#F9C9D9"/><ellipse cx="576" cy="366" rx="12" ry="8" fill="#FFE3B8"/><ellipse cx="559" cy="365" rx="12" ry="6" fill="#F9C9D9"/><ellipse cx="601" cy="394" rx="11" ry="7" fill="#F9C9D9"/><ellipse cx="566" cy="362" rx="8" ry="6" fill="#D9CFF7"/><ellipse cx="550" cy="385" rx="13" ry="8" fill="#FFFFFF"/><ellipse cx="470" cy="381" rx="12" ry="6" fill="#F4D7C3"/><ellipse cx="190" cy="373" rx="9" ry="7" fill="#FFFFFF"/><ellipse cx="512" cy="379" rx="15" ry="7" fill="#FFFFFF"/><ellipse cx="80" cy="365" rx="14" ry="6" fill="#F4D7C3"/><ellipse cx="356" cy="367" rx="15" ry="8" fill="#F9C9D9"/><ellipse cx="85" cy="393" rx="13" ry="7" fill="#BFE3F2"/><ellipse cx="364" cy="389" rx="15" ry="5" fill="#F4D7C3"/><ellipse cx="101" cy="375" rx="15" ry="5" fill="#F9C9D9"/><ellipse cx="323" cy="394" rx="15" ry="7" fill="#BFE3F2"/><ellipse cx="401" cy="380" rx="8" ry="8" fill="#CFE8D5"/><ellipse cx="178" cy="365" rx="15" ry="5" fill="#FFE3B8"/><ellipse cx="300" cy="366" rx="11" ry="8" fill="#D9CFF7"/><ellipse cx="514" cy="363" rx="10" ry="8" fill="#D9CFF7"/><ellipse cx="568" cy="375" rx="10" ry="8" fill="#F4D7C3"/><ellipse cx="569" cy="375" rx="14" ry="7" fill="#BFE3F2"/><ellipse cx="395" cy="372" rx="10" ry="5" fill="#FFE3B8"/><ellipse cx="160" cy="372" rx="11" ry="5" fill="#D9CFF7"/><ellipse cx="609" cy="369" rx="12" ry="7" fill="#F9C9D9"/><ellipse cx="155" cy="384" rx="13" ry="7" fill="#FFE3B8"/><ellipse cx="533" cy="361" rx="15" ry="8" fill="#D9CFF7"/><ellipse cx="414" cy="383" rx="9" ry="8" fill="#BFE3F2"/><ellipse cx="416" cy="361" rx="11" ry="5" fill="#FFE3B8"/><ellipse cx="457" cy="368" rx="9" ry="7" fill="#FFFFFF"/>
+<g transform="translate(410 372) scale(1)"><use href="#rock"/></g>
+<g transform="translate(440 378) scale(0.7)"><use href="#rock"/></g>
+<g transform="translate(372 368) scale(1)"><use href="#moss"/></g>
+<g transform="translate(394 372) scale(0.8)"><use href="#moss"/></g>
+<g transform="translate(22 384) scale(0.6)"><use href="#val" class="sway fx"/></g>
+<ellipse cx="628" cy="366" rx="9" ry="4" fill="#DCE6F4"/>
+<circle class="bub fx" cx="628" cy="358" r="6" fill="#FFFFFF" fill-opacity="0.8" style="animation-delay: 0s"/><circle class="bub fx" cx="633" cy="358" r="4" fill="#FFFFFF" fill-opacity="0.8" style="animation-delay: -1s"/><circle class="bub fx" cx="624" cy="358" r="7" fill="#FFFFFF" fill-opacity="0.8" style="animation-delay: -2.2s"/><circle class="bub fx" cx="631" cy="358" r="4" fill="#FFFFFF" fill-opacity="0.8" style="animation-delay: -3.5s"/><circle class="bub fx" cx="626" cy="358" r="5" fill="#FFFFFF" fill-opacity="0.8" style="animation-delay: -4.6s"/>
+</g>
+<g class="b-ok" transform="translate(440 30)"><rect width="206" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.92"/><text x="103" y="33" text-anchor="middle" font-family="Jua, sans-serif" font-size="17" fill="#1F5A47">all safe, fish happy</text></g>
+<g class="b-bad" transform="translate(396 30)"><rect width="256" height="52" rx="26" fill="#FCE4DF" stroke="#F2B5AC" stroke-width="3"/><text x="128" y="33" text-anchor="middle" font-family="Jua, sans-serif" font-size="17" fill="#7A2E2A">alert! check the alerts below</text></g>
+<rect width="680" height="16" fill="#FFFFFF" fill-opacity="0.5"/><rect x="2" y="2" width="676" height="396" rx="20" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.9"/>
+</svg>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 8px 0; font-size: 14px; font-weight: 700; color: #4A5A86"><span>Tank view</span><span id="lastUpdate">Last update: --</span></div>
+</div>
+
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 22px">
+<div class="card" id="gauges" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 8px">
+<div style="flex: 1; text-align: center"><svg viewBox="0 0 100 100" width="92" height="92" role="img" aria-label="Temperature"><circle cx="50" cy="50" r="38" fill="none" stroke="rgba(93,183,196,0.25)" stroke-width="10"/><circle id="r-temp" cx="50" cy="50" r="38" fill="none" stroke="#2E96A3" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 239" transform="rotate(-90 50 50)"/><text id="v-temp" x="50" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#1B2F5E" font-family="Jua, sans-serif">--</text></svg><div class="lbl">Temperature</div><span id="s-temp" class="pill off">No data</span></div><div style="flex: 1; text-align: center"><svg viewBox="0 0 100 100" width="92" height="92" role="img" aria-label="pH level"><circle cx="50" cy="50" r="38" fill="none" stroke="rgba(93,183,196,0.25)" stroke-width="10"/><circle id="r-ph" cx="50" cy="50" r="38" fill="none" stroke="#8C7BD6" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 239" transform="rotate(-90 50 50)"/><text id="v-ph" x="50" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#1B2F5E" font-family="Jua, sans-serif">--</text></svg><div class="lbl">pH level</div><span id="s-ph" class="pill off">No data</span></div><div style="flex: 1; text-align: center"><svg viewBox="0 0 100 100" width="92" height="92" role="img" aria-label="Water level"><circle cx="50" cy="50" r="38" fill="none" stroke="rgba(93,183,196,0.25)" stroke-width="10"/><circle id="r-level" cx="50" cy="50" r="38" fill="none" stroke="#4C8FE0" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 239" transform="rotate(-90 50 50)"/><text id="v-level" x="50" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#1B2F5E" font-family="Jua, sans-serif">--</text></svg><div class="lbl">Water level</div><span id="s-level" class="pill off">No data</span></div><div style="flex: 1; text-align: center"><svg viewBox="0 0 100 100" width="92" height="92" role="img" aria-label="Turbidity"><circle cx="50" cy="50" r="38" fill="none" stroke="rgba(93,183,196,0.25)" stroke-width="10"/><circle id="r-turb" cx="50" cy="50" r="38" fill="none" stroke="#E3A86B" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 239" transform="rotate(-90 50 50)"/><text id="v-turb" x="50" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#1B2F5E" font-family="Jua, sans-serif">--</text></svg><div class="lbl">Turbidity</div><span id="s-turb" class="pill off">No data</span></div>
+</div>
+<div class="card col">
+<span class="lbl">Equipment</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span id="q-heater" class="pill off">Heater OFF</span><span id="q-fan" class="pill off">Fan OFF</span><span id="q-pump" class="pill off">Pump OFF</span></div>
+<button type="button" class="btn bd" id="btnTest">Test alarm (admin only)</button>
+</div>
+</div>
+</div>
+<h2 class="h2">Care schedule</h2>
+<div class="wrap">
+<div class="card col" style="flex: 1 1 300px">
+<span class="lbl">Aquarium cleaning</span>
+<div><div class="d">Last cleaned</div><div class="t" id="cleanLast">--</div><div class="d" id="cleanAgo">No record yet</div></div>
+<div><div class="d">Next cleaning</div><div class="t" id="cleanNext">--</div><div class="d" id="cleanIn">Press mark as cleaned to start</div></div>
+<div class="bar"><i id="cleanBar" style="width: 0%"></i></div>
+<button type="button" class="btn bm" id="btnClean">Mark as cleaned (admin only)</button>
+</div>
+<div class="card col" style="flex: 1 1 300px">
+<span class="lbl">Feeding</span>
+<div><div class="d">Next feeding</div><div class="t" id="feedNext">--</div></div>
+<div id="feedChips" style="display: flex; gap: 8px; flex-wrap: wrap"></div>
+<div class="d" id="feedLast">Last feeding: none yet</div>
+<div class="d" id="feedCd"></div>
+<button type="button" class="btn bp" id="btnFeed">Feed now (admin only)</button>
+</div>
+<div class="card" style="flex: 1 1 300px">
+<span class="lbl">Device health</span>
+<div class="hrow"><span>ESP32 connection</span><span id="h-esp" class="pill off">--</span></div>
+<div class="hrow"><span>Temperature (DS18B20)</span><span id="h-temp" class="pill off">--</span></div>
+<div class="hrow"><span>pH sensor</span><span id="h-ph" class="pill off">--</span></div>
+<div class="hrow"><span>Water level (HC-SR04)</span><span id="h-level" class="pill off">--</span></div>
+<div class="hrow"><span>Turbidity sensor</span><span id="h-turb" class="pill off">--</span></div>
+<div class="hrow"><span>Feeder servo</span><span id="h-feeder" class="pill off">--</span></div>
+</div>
+<div class="card col" id="musicCard" style="flex: 1 1 300px">
+<span class="lbl">Care music</span>
+<div style="display: flex; gap: 14px; align-items: center">
+<img id="msc-art" alt="" width="72" height="72" hidden style="border-radius: 18px; object-fit: cover; box-shadow: 0 5px 14px rgba(60,130,170,.25)">
+<div style="min-width: 0"><div class="d" id="msc-task">Waiting for a care task</div><div class="t" id="msc-song">--</div><div class="d" id="msc-artist">12 songs, shuffled across all 5 care tasks</div></div>
+</div>
+<div id="msc-video" style="display: none; border-radius: 18px; overflow: hidden; background: #000; width: 100%"><div id="msc-yt"></div></div>
+<div class="bar"><i id="msc-bar" style="width: 0%"></i></div>
+<div class="d" id="msc-note">Music starts by itself when you press Start Care in Blynk.</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" class="btn bp" id="msc-play">Play song</button>
+<button type="button" class="btn bm" id="msc-shuffle" style="display: none">Shuffle: off</button>
+<button type="button" class="btn bp" id="msc-next" style="display: none">Next song</button>
+<button type="button" class="btn bm" id="msc-pause">Pause</button>
+</div>
+<details id="msc-det"><summary style="cursor: pointer; font-weight: 800; color: #4A5A86; font-size: 14px">Song links (for full songs)</summary><div class="d" style="margin-top: 8px">Paste a YouTube link for each song. Saved in this browser. Songs without a link only play a 30-second preview.</div><div id="msc-edit"></div></details>
+</div>
+</div>
+<div class="card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px"><div><div class="t">need the full alert list?</div><div class="d">Active alerts, history and alarm controls are on their own page.</div></div><label for="t2" class="btn bd" style="display: inline-flex; align-items: center; cursor: pointer">open alerts</label></div>
+</div>
+<div class="pg pg2">
+<h2 class="h2">Active alerts</h2>
+<div class="grid3" id="activeGrid"></div>
+<h2 class="h2">Alert center</h2>
+<div class="wrap">
+<div class="card" style="flex: 2 1 520px"><span class="lbl">History</span><div id="histList"></div></div>
+<div class="card col" style="flex: 1 1 300px">
+<span class="lbl">Alert levels</span>
+<div class="d"><span class="sc">CRITICAL</span> Red banner and alarm tune</div>
+<div class="d"><span class="sw">WARNING</span> Yellow banner, no sound</div>
+<div class="d"><span class="ss">SECURITY</span> Logged for admin review</div>
+<div class="d"><span class="si">INFO</span> History only</div>
+<button type="button" class="btn bd" id="btnMute">Mute alarm (admin only)</button>
+<button type="button" class="btn bm" id="btnAck">Acknowledge all (admin only)</button>
+</div>
+</div>
+<div class="card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px"><div><div class="t">back to live readings?</div><div class="d">See the tank, sensors, feeding and cleaning schedule.</div></div><label for="t1" class="btn bm" style="display: inline-flex; align-items: center; cursor: pointer">live dashboard</label></div>
+</div>
+</div>
+</div>
+<div class="ts" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+const CONFIG = {
+  brokerUrl: 'wss://j04612ee.ala.asia-southeast1.emqxsl.com:8084/mqtt',
+  adminUsers: ['admin'],
+  topics: {
+    status: 'aquarium/status',
+    feeder: 'aquarium/status/feeder',
+    security: 'aquarium/security',
+    cleaned: 'aquarium/care/last_cleaned',
+    cmdFeed: 'aquarium/cmd/feed',
+    cmdTest: 'aquarium/cmd/test_alarm',
+    cmdMute: 'aquarium/cmd/mute'
+  },
+  limits: { tempMin: 24, tempMax: 28, phMin: 6.5, phMax: 8.0, levelMin: 40, turbMax: 60 },
+  offlineAfterMs: 30000,
+  feedCooldownMs: 10 * 60 * 1000,
+  feederTimeoutMs: 15000,
+  cleaningCycleDays: 7,
+  feedTimes: ['08:00', '13:00', '19:00']
+};
+
+const DAY = 86400000;
+const demo = location.hash.indexOf('#demo') === 0;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const fmtTime = d => pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+const fmtHm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+const fmtDate = d => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const validNum = v => typeof v === 'number' && isFinite(v) && v > -100;
+
+const LEVELS = {
+  critical: { cls: 'c', tag: 'CRITICAL', chip: 'sc', rank: 0 },
+  warning: { cls: 'w', tag: 'WARNING', chip: 'sw', rank: 1 },
+  security: { cls: 's', tag: 'SECURITY', chip: 'ss', rank: 2 },
+  info: { cls: 'g', tag: 'INFO', chip: 'si', rank: 3 }
+};
+
+const ICONS = {
+  offline: '<path d="M2 9Q12 0 22 9M6 13Q12 8 18 13M9.5 17Q12 15 14.5 17M3 3L21 21"/><circle cx="12" cy="20.5" r="1.2"/>',
+  temp: '<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v6"/>',
+  drop: '<path d="M12 3C8 9 5 12 5 15a7 7 0 0 0 14 0c0-3-3-6-7-12z"/>',
+  ph: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+  shieldx: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 10l6 6M15 10l-6 6"/>',
+  shieldi: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5"/><circle cx="12" cy="16.3" r="0.8"/>',
+  bowl: '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7l1-2M12 6V3M16 7l-1-2"/>',
+  ok: '<path d="M5 12l5 5L20 7"/>'
+};
+
+const STATUS_KIND = { active: 'bad', 'needs review': 'warn', resolved: 'ok', reviewed: 'ok', done: 'ok' };
+
+const state = {
+  client: null,
+  connected: false,
+  user: '',
+  role: 'viewer',
+  lastSeen: 0,
+  data: null,
+  lastCleaned: null,
+  lastFed: null,
+  lastFeedCmd: 0,
+  pendingFeed: null,
+  failedLogins: 0,
+  active: new Map(),
+  history: []
+};
+
+let toastTimer = null;
+let moodAlert = null;
+let secCounter = 0;
+
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2400);
+}
+
+function setPill(el, text, kind) {
+  el.className = 'pill ' + kind;
+  el.textContent = text;
+}
+
+function isOnline() {
+  return state.lastSeen > 0 && Date.now() - state.lastSeen <= CONFIG.offlineAfterMs;
+}
+
+function countLevel(level) {
+  let n = 0;
+  state.active.forEach(a => { if (a.level === level) n++; });
+  return n;
+}
+
+function trimHistory() {
+  if (state.history.length > 50) state.history.length = 50;
+}
+
+function raise(id, level, title, detail, icon) {
+  const found = state.active.get(id);
+  if (found) {
+    found.title = title;
+    found.detail = detail;
+    return;
+  }
+  const item = { id, level, title, detail, icon, ts: new Date() };
+  state.active.set(id, item);
+  state.history.unshift({ ts: item.ts, level, text: title, status: level === 'security' ? 'needs review' : 'active', ref: item });
+  trimHistory();
+}
+
+function clearAlert(id, status) {
+  const item = state.active.get(id);
+  if (!item) return;
+  state.active.delete(id);
+  const row = state.history.find(h => h.ref === item);
+  if (row) row.status = status || 'resolved';
+}
+
+function toggle(id, on, level, title, detail, icon) {
+  if (on) raise(id, level, title, detail, icon);
+  else clearAlert(id);
+}
+
+function logEvent(level, text, status) {
+  state.history.unshift({ ts: new Date(), level, text, status });
+  trimHistory();
+}
+
+function logSecurity(title, detail, icon) {
+  secCounter++;
+  raise('sec-' + secCounter, 'security', title, detail + ' · ' + fmtTime(new Date()), icon || 'shieldi');
+}
+
+function requireAdmin(action) {
+  if (state.role === 'admin') return true;
+  logSecurity('Unauthorized command blocked', 'Role ' + state.role + ' tried: ' + action);
+  toast('Only the admin can do this');
+  render();
+  return false;
+}
+
+function send(topic, payload, options) {
+  if (demo) {
+    demoCommand(topic, payload);
+    return true;
+  }
+  if (!state.client || !state.connected) {
+    toast('Not connected to the broker');
+    return false;
+  }
+  state.client.publish(topic, payload, Object.assign({ qos: 1 }, options || {}), err => {
+    if (err) {
+      logSecurity('Command rejected by the broker', topic);
+      render();
+    }
+  });
+  return true;
+}
+
+function feedNow() {
+  if (!requireAdmin('Feed now')) return;
+  if (Date.now() - state.lastFeedCmd < CONFIG.feedCooldownMs) return;
+  if (!send(CONFIG.topics.cmdFeed, 'feed')) return;
+  state.lastFeedCmd = Date.now();
+  toast('Feed command sent');
+  clearTimeout(state.pendingFeed);
+  state.pendingFeed = setTimeout(() => {
+    raise('feeder', 'warning', 'Feeder did not respond', 'No confirmation from the servo after the feed command.', 'bowl');
+    render();
+  }, CONFIG.feederTimeoutMs);
+  render();
+}
+
+function testAlarm() {
+  if (!requireAdmin('Test alarm')) return;
+  if (send(CONFIG.topics.cmdTest, 'test')) toast('Test alarm sent');
+}
+
+function muteAlarm() {
+  if (!requireAdmin('Mute alarm')) return;
+  if (send(CONFIG.topics.cmdMute, 'mute')) toast('Mute command sent');
+}
+
+function markCleaned() {
+  if (!requireAdmin('Mark as cleaned')) return;
+  const iso = new Date().toISOString();
+  if (!send(CONFIG.topics.cleaned, iso, { retain: true })) return;
+  state.lastCleaned = new Date(iso);
+  clearAlert('clean');
+  logEvent('info', 'Aquarium cleaned', 'done');
+  toast('Cleaning recorded');
+  render();
+}
+
+function acknowledgeAll() {
+  if (!requireAdmin('Acknowledge all')) return;
+  const ids = [];
+  state.active.forEach(a => { if (a.level === 'security') ids.push(a.id); });
+  ids.forEach(id => clearAlert(id, 'reviewed'));
+  toast(ids.length ? 'Security alerts marked as reviewed' : 'Nothing to review');
+  render();
+}
+
+function onFeeder(data) {
+  const result = data && typeof data === 'object' ? data.result : data;
+  clearTimeout(state.pendingFeed);
+  if (result === 'done' || result === 'ok') {
+    clearAlert('feeder');
+    state.lastFed = new Date();
+    logEvent('info', 'Feeding done', 'done');
+  } else {
+    raise('feeder', 'warning', 'Feeder did not respond', 'The servo reported a problem with the last feeding.', 'bowl');
+  }
+}
+
+function onSecurity(data) {
+  const obj = data && typeof data === 'object' ? data : { message: String(data) };
+  const title = obj.message || 'Security event';
+  const detail = [obj.user ? 'User: ' + obj.user : '', obj.source ? 'Source: ' + obj.source : ''].filter(Boolean).join(' · ');
+  const icon = /login|auth/i.test(obj.type || title) ? 'shieldx' : 'shieldi';
+  logSecurity(title, detail || 'Reported by the security gateway', icon);
+}
+
+function handle(topic, text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (e) {
+    data = text;
+  }
+  const t = CONFIG.topics;
+  if (topic === t.status && data && typeof data === 'object') {
+    state.lastSeen = Date.now();
+    state.data = data;
+  } else if (topic === t.feeder) {
+    onFeeder(data);
+  } else if (topic === t.security) {
+    onSecurity(data);
+  } else if (topic === t.cleaned) {
+    const d = new Date(typeof data === 'string' ? data : text);
+    if (!isNaN(d.getTime())) state.lastCleaned = d;
+  }
+  evaluate();
+  render();
+}
+
+function evaluate() {
+  const now = Date.now();
+  const lim = CONFIG.limits;
+  const d = state.data;
+  if (state.lastSeen) {
+    const online = isOnline();
+    toggle('offline', !online, 'critical', 'No data for ' + CONFIG.offlineAfterMs / 1000 + 's', 'ESP32 is offline. Last update: ' + fmtTime(new Date(state.lastSeen)), 'offline');
+  }
+  if (d && isOnline()) {
+    const tOk = validNum(d.temp);
+    const pOk = validNum(d.ph);
+    const lOk = validNum(d.level);
+    toggle('fault-temp', !tOk, 'critical', 'Temperature sensor error', 'No valid DS18B20 reading. Check the wiring.', 'temp');
+    toggle('fault-ph', !pOk, 'critical', 'pH sensor error', 'No valid pH reading. Check the probe.', 'ph');
+    toggle('fault-level', !lOk, 'critical', 'Water level sensor error', 'No valid HC-SR04 reading. Check the sensor.', 'drop');
+    toggle('range-temp', tOk && (d.temp < lim.tempMin || d.temp > lim.tempMax), 'critical', 'Temperature out of range', tOk ? d.temp.toFixed(1) + ' °C (safe ' + lim.tempMin + ' to ' + lim.tempMax + ' °C)' : '', 'temp');
+    toggle('range-ph', pOk && (d.ph < lim.phMin || d.ph > lim.phMax), 'critical', 'pH out of range', pOk ? 'pH ' + d.ph.toFixed(1) + ' (safe ' + lim.phMin + ' to ' + lim.phMax + ')' : '', 'ph');
+    toggle('range-level', lOk && d.level < lim.levelMin, 'warning', 'Water level low', lOk ? d.level + '% (minimum ' + lim.levelMin + '%)' : '', 'drop');
+    const turbHigh = validNum(d.turbidity) && d.turbidity > lim.turbMax;
+    toggle('cloudy', d.cloudy === true || turbHigh, 'warning', 'Water is cloudy', validNum(d.turbidity) ? 'Turbidity ' + Math.round(d.turbidity) + '% (maximum ' + lim.turbMax + '%). Time to clean the tank.' : 'Time to clean the tank.', 'drop');
+  }
+  if (state.lastCleaned) {
+    const next = state.lastCleaned.getTime() + CONFIG.cleaningCycleDays * DAY;
+    const left = Math.ceil((next - now) / DAY);
+    const title = left < 0 ? 'Water change overdue' : left === 0 ? 'Water change due today' : 'Water change due in ' + left + ' day' + (left === 1 ? '' : 's');
+    toggle('clean', left <= 2, 'warning', title, 'Last cleaned ' + fmtDate(state.lastCleaned) + '. Next due ' + fmtDate(new Date(next)) + '.', 'drop');
+  }
+}
+
+function setGauge(key, frac, label, status) {
+  const clamped = Math.max(0, Math.min(1, frac));
+  $('r-' + key).setAttribute('stroke-dasharray', clamped * 239 + ' 239');
+  $('v-' + key).textContent = label;
+  setPill($('s-' + key), status[0], status[1]);
+}
+
+function renderGauges() {
+  const d = state.data;
+  const lim = CONFIG.limits;
+  const online = isOnline();
+  $('gauges').style.opacity = !d || online ? '1' : '0.5';
+  if (!d) {
+    setGauge('temp', 0, '--', ['No data', 'off']);
+    setGauge('ph', 0, '--', ['No data', 'off']);
+    setGauge('level', 0, '--', ['No data', 'off']);
+    setGauge('turb', 0, '--', ['No data', 'off']);
+    return;
+  }
+  if (!validNum(d.temp)) setGauge('temp', 0, '--', ['Sensor error', 'bad']);
+  else setGauge('temp', (d.temp - 15) / 25, d.temp.toFixed(1) + '°', d.temp < lim.tempMin || d.temp > lim.tempMax ? ['Out of range', 'bad'] : ['Safe', 'ok']);
+  if (!validNum(d.ph)) setGauge('ph', 0, '--', ['Sensor error', 'bad']);
+  else setGauge('ph', d.ph / 14, d.ph.toFixed(1), d.ph < lim.phMin || d.ph > lim.phMax ? ['Out of range', 'bad'] : ['Safe', 'ok']);
+  if (!validNum(d.level)) setGauge('level', 0, '--', ['Sensor error', 'bad']);
+  else setGauge('level', d.level / 100, Math.round(d.level) + '%', d.level < lim.levelMin ? ['Low', 'warn'] : ['Safe', 'ok']);
+  if (!validNum(d.turbidity)) setGauge('turb', 0, '--', [d.turbidity === undefined ? 'No data' : 'Sensor error', d.turbidity === undefined ? 'off' : 'bad']);
+  else setGauge('turb', d.turbidity / 100, Math.round(d.turbidity) + '%', d.turbidity > lim.turbMax ? ['Cloudy', 'warn'] : ['Clear', 'ok']);
+}
+
+function renderEquipment() {
+  const d = state.data || {};
+  [['heater', 'Heater'], ['fan', 'Fan'], ['pump', 'Pump']].forEach(pair => {
+    const on = d[pair[0]] === true;
+    setPill($('q-' + pair[0]), pair[1] + (on ? ' ON' : ' OFF'), on ? 'ok' : 'off');
+  });
+}
+
+function setKpi(key, count, none, some, bg, color) {
+  const n = $(key + '-n');
+  n.textContent = count;
+  n.style.background = bg;
+  n.style.color = color;
+  $(key + '-d').textContent = count ? some : none;
+}
+
+function renderKpis() {
+  const crit = countLevel('critical');
+  const warn = countLevel('warning');
+  const sec = countLevel('security');
+  let firstWarn = '';
+  state.active.forEach(a => { if (!firstWarn && a.level === 'warning') firstWarn = a.title; });
+  setKpi('kc', crit, 'All systems running', 'Needs attention now', crit ? '#F9C9C2' : '#D2F0E3', crit ? '#7A2E2A' : '#1F5A47');
+  setKpi('kw', warn, 'No warnings', firstWarn, '#F9DDA8', '#6B4A12');
+  setKpi('ks', sec, 'No new events', 'Need your review', '#D6CCF6', '#3F3578');
+  const total = crit + warn + sec;
+  const badge = $('tabBadge');
+  badge.textContent = total;
+  badge.style.display = total ? 'inline-grid' : 'none';
+}
+
+function alertCard(a) {
+  const L = LEVELS[a.level];
+  return '<div class="al ' + L.cls + '"><div class="ah"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[a.icon] + '</svg></div><span class="sev">' + L.tag + '</span></div><div class="t">' + esc(a.title) + '</div><div class="d">' + esc(a.detail) + '</div></div>';
+}
+
+function renderAlerts() {
+  const items = Array.from(state.active.values()).sort((a, b) => LEVELS[a.level].rank - LEVELS[b.level].rank || b.ts - a.ts);
+  $('activeGrid').innerHTML = items.length
+    ? items.map(alertCard).join('')
+    : '<div class="al g"><div class="ah"><div class="ic" style="background:#CFEFE0"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS.ok + '</svg></div><span class="sev">ALL CLEAR</span></div><div class="t">No active alerts</div><div class="d">Everything looks fine right now.</div></div>';
+  const rows = state.history.slice(0, 12).map(h => {
+    const L = LEVELS[h.level];
+    return '<div class="hrow"><span>' + fmtTime(h.ts) + '</span><span class="' + L.chip + '">' + L.tag + '</span><span style="flex: 1 1 200px">' + esc(h.text) + '</span><span class="pill ' + (STATUS_KIND[h.status] || 'off') + '">' + esc(h.status) + '</span></div>';
+  });
+  $('histList').innerHTML = rows.length ? rows.join('') : '<div class="d" style="padding-top:12px">No alerts yet.</div>';
+}
+
+function feedDates(base) {
+  return CONFIG.feedTimes.map(s => {
+    const parts = s.split(':').map(Number);
+    const d = new Date(base);
+    d.setHours(parts[0], parts[1], 0, 0);
+    return d;
+  });
+}
+
+function renderCare() {
+  const now = new Date();
+  if (state.lastCleaned) {
+    const last = state.lastCleaned;
+    const total = CONFIG.cleaningCycleDays * DAY;
+    const next = new Date(last.getTime() + total);
+    const ago = Math.floor((now - last) / DAY);
+    const left = Math.ceil((next - now) / DAY);
+    $('cleanLast').textContent = fmtDate(last) + ', ' + fmtHm(last);
+    $('cleanAgo').textContent = ago <= 0 ? 'today' : ago + ' day' + (ago === 1 ? '' : 's') + ' ago';
+    $('cleanNext').textContent = fmtDate(next);
+    $('cleanIn').textContent = left < 0 ? 'overdue by ' + -left + ' day' + (left === -1 ? '' : 's') : left === 0 ? 'due today' : 'in ' + left + ' day' + (left === 1 ? '' : 's') + ' (every ' + CONFIG.cleaningCycleDays + ' days)';
+    $('cleanBar').style.width = Math.max(0, Math.min(100, (now - last) / total * 100)) + '%';
+  } else {
+    $('cleanLast').textContent = '--';
+    $('cleanAgo').textContent = 'No record yet';
+    $('cleanNext').textContent = '--';
+    $('cleanIn').textContent = 'Press mark as cleaned to start';
+    $('cleanBar').style.width = '0%';
+  }
+  const times = feedDates(now);
+  const idx = times.findIndex(d => d > now);
+  let next;
+  if (idx >= 0) {
+    next = times[idx];
+  } else {
+    next = new Date(times[0]);
+    next.setDate(next.getDate() + 1);
+  }
+  const mins = Math.max(0, Math.round((next - now) / 60000));
+  $('feedNext').textContent = fmtHm(next) + ' · in ' + Math.floor(mins / 60) + 'h ' + mins % 60 + 'm';
+  $('feedChips').innerHTML = times.map((d, i) => {
+    const kind = idx === -1 || i < idx ? ['ok', 'Done'] : i === idx ? ['warn', 'Next'] : ['off', 'Later'];
+    return '<span class="pill ' + kind[0] + '">' + fmtHm(d) + ' ' + kind[1] + '</span>';
+  }).join('');
+  $('feedLast').textContent = 'Last feeding: ' + (state.lastFed ? fmtHm(state.lastFed) : 'none yet');
+  const cd = CONFIG.feedCooldownMs - (Date.now() - state.lastFeedCmd);
+  const cooling = state.lastFeedCmd > 0 && cd > 0;
+  $('btnFeed').disabled = cooling;
+  $('feedCd').textContent = cooling
+    ? 'Feed now is available again in ' + pad(Math.floor(cd / 60000)) + ':' + pad(Math.floor(cd % 60000 / 1000))
+    : 'Manual feed cooldown: ' + CONFIG.feedCooldownMs / 60000 + ' min after each feed, so the fish are never overfed.';
+}
+
+function renderHealth() {
+  const d = state.data;
+  const online = isOnline();
+  if (!state.lastSeen) setPill($('h-esp'), 'Waiting', 'off');
+  else if (online) setPill($('h-esp'), 'Online · ' + Math.round((Date.now() - state.lastSeen) / 1000) + 's ago', 'ok');
+  else setPill($('h-esp'), 'Offline', 'bad');
+  const sensor = (id, key) => {
+    if (!d) setPill($(id), 'No data', 'off');
+    else if (validNum(d[key])) setPill($(id), 'OK', 'ok');
+    else setPill($(id), 'Error', 'bad');
+  };
+  sensor('h-temp', 'temp');
+  sensor('h-ph', 'ph');
+  sensor('h-level', 'level');
+  sensor('h-turb', 'turbidity');
+  if (state.active.has('feeder')) setPill($('h-feeder'), 'No response', 'bad');
+  else setPill($('h-feeder'), state.lastFed ? 'OK' : 'Idle', state.lastFed ? 'ok' : 'off');
+}
+
+function renderConn() {
+  const el = $('conn');
+  if (!state.lastSeen) setPill(el, 'Waiting for data', 'off');
+  else if (isOnline()) setPill(el, 'Online · updated ' + Math.round((Date.now() - state.lastSeen) / 1000) + 's ago', 'ok');
+  else setPill(el, 'Offline', 'bad');
+  $('lastUpdate').textContent = 'Last update: ' + (state.lastSeen ? fmtTime(new Date(state.lastSeen)) : '--');
+  $('role').textContent = 'Role: ' + state.role;
+}
+
+function renderMood() {
+  const dangerous = countLevel('critical') > 0 || !!(state.data && state.data.state === 'danger');
+  if (dangerous !== moodAlert) {
+    moodAlert = dangerous;
+    $(dangerous ? 'm2' : 'm1').checked = true;
+  }
+}
+
+function render() {
+  renderConn();
+  renderGauges();
+  renderEquipment();
+  renderKpis();
+  renderAlerts();
+  renderCare();
+  renderHealth();
+  renderMood();
+}
+
+function showLoginError(msg) {
+  $('loginErr').textContent = msg;
+}
+
+function connect(user, pass) {
+  showLoginError('');
+  $('loginBtn').disabled = true;
+  let opened = false;
+  const client = mqtt.connect(CONFIG.brokerUrl, {
+    username: user,
+    password: pass,
+    clientId: 'aquapulse_' + Math.random().toString(16).slice(2, 10),
+    reconnectPeriod: 3000,
+    connectTimeout: 8000
+  });
+  state.client = client;
+  client.on('connect', () => {
+    state.connected = true;
+    if (opened) return;
+    opened = true;
+    state.user = user;
+    state.role = CONFIG.adminUsers.indexOf(user) >= 0 ? 'admin' : 'viewer';
+    const t = CONFIG.topics;
+    client.subscribe([t.status, t.feeder, t.security, t.cleaned], { qos: 1 });
+    if (state.failedLogins >= 3) logSecurity(state.failedLogins + ' failed login attempts', 'User: ' + user + ' · this browser', 'shieldx');
+    state.failedLogins = 0;
+    $('login').hidden = true;
+    $('loginBtn').disabled = false;
+    $('pass').value = '';
+    evaluate();
+    render();
+  });
+  client.on('message', (topic, buf) => handle(topic, buf.toString()));
+  client.on('error', () => {
+    if (opened) return;
+    client.end(true);
+    state.failedLogins++;
+    $('loginBtn').disabled = false;
+    showLoginError('Login failed. Check the username, password and broker address.');
+  });
+  client.on('close', () => {
+    state.connected = false;
+    if (opened) render();
+  });
+}
+
+function demoCommand(topic, payload) {
+  if (topic === CONFIG.topics.cmdFeed) setTimeout(() => handle(CONFIG.topics.feeder, 'done'), 1500);
+  if (topic === CONFIG.topics.cleaned) state.lastCleaned = new Date(payload);
+}
+
+function startDemo() {
+  const alertMode = location.hash === '#demo-alert';
+  state.user = 'demo';
+  state.role = location.hash === '#demo-viewer' ? 'viewer' : 'admin';
+  state.connected = true;
+  state.lastCleaned = new Date(Date.now() - 4 * DAY);
+  $('login').hidden = true;
+  $('demoPill').hidden = false;
+  const base = alertMode ? { temp: 31.2, ph: 8.8, level: 35 } : { temp: 27.5, ph: 7.2, level: 80 };
+  const emit = () => handle(CONFIG.topics.status, JSON.stringify({
+    temp: +(base.temp + (Math.random() - 0.5) * 0.4).toFixed(1),
+    ph: +(base.ph + (Math.random() - 0.5) * 0.2).toFixed(1),
+    level: Math.round(base.level + (Math.random() - 0.5) * 2),
+    turbidity: Math.round((alertMode ? 75 : 15) + (Math.random() - 0.5) * 4),
+    cloudy: alertMode,
+    heater: false,
+    fan: alertMode,
+    pump: alertMode,
+    state: alertMode ? 'danger' : 'normal'
+  }));
+  emit();
+  setInterval(emit, 3000);
+}
+
+$('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const user = $('user').value.trim();
+  const pass = $('pass').value;
+  if (!user || !pass) {
+    showLoginError('Enter your username and password.');
+    return;
+  }
+  if (typeof mqtt === 'undefined') {
+    showLoginError('The MQTT library did not load. Check your internet connection.');
+    return;
+  }
+  connect(user, pass);
+});
+
+$('btnFeed').addEventListener('click', feedNow);
+$('btnTest').addEventListener('click', testAlarm);
+$('btnMute').addEventListener('click', muteAlarm);
+$('btnClean').addEventListener('click', markCleaned);
+$('btnAck').addEventListener('click', acknowledgeAll);
+$('btnOut').addEventListener('click', () => {
+  if (state.client) state.client.end(true);
+  location.reload();
+});
+
+setInterval(() => {
+  if (!state.user) return;
+  evaluate();
+  render();
+}, 1000);
+
+render();
+if (demo) startDemo();
+
+</script>
+<script id="aquapulse-music">
+/* AquaPulse care music: 12 songs, one shuffle across all 5 care tasks.
+   - The ESP32 picks the song (same one as Blynk "Now Playing") and sends task_seq + song_id
+     inside the aquarium/status message. This card plays that song, FULL LENGTH, from the start.
+   - Full songs use the YouTube player. A song with no link falls back to a 30-second preview.
+   - Added on top of the dashboard. It only reads `state` and never changes existing code. */
+(function () {
+  'use strict';
+  if (!document.getElementById('musicCard')) return;
+
+  // yt = YouTube video id (leave '' if you have none yet; paste it in "Song links" or here)
+  const SONGS = [
+    { artist: 'ILLIT', title: 'Pop', yt: '' },
+    { artist: 'ILLIT', title: 'Not Cute Anymore', yt: '' },
+    { artist: 'LNGSHOT', title: 'Masterpiece', yt: '' },
+    { artist: 'LNGSHOT', title: 'Bananas', yt: '' },
+    { artist: 'ENHYPEN', title: 'Moonstruck', yt: '' },
+    { artist: 'ENHYPEN', title: 'Bad For You', yt: '' },
+    { artist: 'CORTIS', title: 'JoyRide', yt: '' },
+    { artist: 'CORTIS', title: 'MoneyMoneyMoney', yt: '' },
+    { artist: 'NewJeans', title: 'Ditto', yt: '' },
+    { artist: 'NewJeans', title: 'Super Shy', yt: '' },
+    { artist: 'BOYNEXTDOOR', title: 'But Sometimes', yt: '' },
+    { artist: 'BOYNEXTDOOR', title: 'Dangerous', yt: '' }
+  ];
+  // ORDER MUST MATCH songFull[] in sketch.ino (song_id = position in this list, starting at 0).
+  // yt = 11-character YouTube video id. st = start second (optional): use it to skip an MV intro skit, e.g. st: 12.
+  const TASKS = ['Feeding', 'Water change', 'Filter maintenance', 'Washing glass & decor', 'Health check & water test'];
+  const CARE_TOPIC = 'aquarium/care/task';   // optional: {"task":"Feeding","song":"EXO - Growl"}
+  const STATUS_TOPIC = (typeof CONFIG !== 'undefined' && CONFIG.topics && CONFIG.topics.status) || 'aquarium/status';
+  const STORE = 'aquapulse_song_links';
+
+  const el = id => document.getElementById(id);
+  const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const enc = encodeURIComponent;
+
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { saved = {}; }
+  const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {} };
+
+  function parseVideoId(link) {
+    const l = String(link || '').trim();
+    if (!l) return '';
+    const m = l.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/) || l.match(/^([A-Za-z0-9_-]{11})$/);
+    return m ? m[1] : '';
+  }
+  try { localStorage.removeItem(STORE); } catch (e) {}   // old pasted links are not used any more
+  saved = {};
+  const videoFor = i => SONGS[i].yt || '';
+
+  let armed = false;          // true after the user pressed "Play song" (browsers need one click)
+  let shuffleOn = false;      // true = a song plays by itself when a care task starts (Start Care in Blynk)
+  let autoplayNow = false;    // does the song being loaded play right away?
+  let session = false;        // true while the music runs nonstop; only an admin pressing Pause ends it
+  let curTask = 'Music';      // the care task shown on the card
+  let roundBag = [];          // songs still to play in the current task's round
+  let roundCount = 0;         // songs already played in the current task
+  let failStreak = 0;
+  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { armed = true; }, { passive: true }));   // any click (e.g. login) lets the browser play sound
+  let mode = 'none';          // 'yt' | 'audio' | 'none'
+  let current = -1;
+  let token = 0;
+  let taskRR = 0;
+  let audio = null;
+  let player = null;
+  let playerPromise = null;
+
+  // One care task = one full round: all 12 songs play once in a shuffled order.
+  // After the last song the card moves on to the next care task and starts a new round.
+  function newRound(first, avoid) {
+    roundBag = SONGS.map((_, i) => i).filter(i => i !== first);
+    for (let i = roundBag.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = roundBag[i]; roundBag[i] = roundBag[j]; roundBag[j] = tmp;
+    }
+    if (avoid >= 0 && roundBag[0] === avoid && roundBag.length > 1) roundBag.push(roundBag.shift());
+    roundCount = 0;
+  }
+  function nextTaskName(cur) {
+    const c = norm(cur);
+    let k = TASKS.findIndex(t => norm(t) === c);
+    if (k < 0) k = TASKS.findIndex(t => norm(t).indexOf(c) >= 0 || c.indexOf(norm(t)) >= 0);
+    return TASKS[k >= 0 ? (k + 1) % TASKS.length : taskRR++ % TASKS.length];
+  }
+  function takeNext() {
+    if (!roundBag.length) { curTask = nextTaskName(curTask); newRound(-1, current); }   // all songs done: next task
+    return roundBag.shift();
+  }
+  function playNextSong() {
+    const i = takeNext();
+    playSong(i, curTask, true, true);
+  }
+
+  function setNote(text) { const n = el('msc-note'); n.textContent = text; n.style.display = text ? '' : 'none'; }
+  const isAdmin = () => typeof state !== 'undefined' && state.role === 'admin';
+  function setPauseLabel(text) { el('msc-pause').textContent = text; }
+  function setBar(pct) { el('msc-bar').style.width = Math.max(0, Math.min(100, pct)) + '%'; }
+  function showVideo(on) { el('msc-video').style.display = on ? 'block' : 'none'; }
+
+  // ---------- iTunes (artwork + 30-second fallback preview) ----------
+  let jsonpCount = 0;
+  function jsonp(url, ms) {
+    return new Promise((resolve, reject) => {
+      const cb = '__apMusic' + (++jsonpCount) + '_' + Date.now();
+      const s = document.createElement('script');
+      let timer = null;
+      const done = () => { clearTimeout(timer); delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); };
+      timer = setTimeout(() => { done(); reject(new Error('timeout')); }, ms || 7000);
+      window[cb] = data => { done(); resolve(data); };
+      s.onerror = () => { done(); reject(new Error('blocked')); };
+      s.src = url + '&callback=' + cb;
+      document.head.appendChild(s);
+    });
+  }
+
+  async function findPreview(song) {
+    if (song.found !== undefined) return song.found;
+    let found = null;
+    try {
+      const data = await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=20&term=' + enc(song.artist + ' ' + song.title));
+      const list = (data && data.results) || [];
+      const a = norm(song.artist);
+      const t = norm(song.title);
+      const ok = r => r.previewUrl && norm(r.artistName).indexOf(a) >= 0 && norm(r.trackName).indexOf(t) >= 0;
+      const hit = list.find(r => ok(r) && norm(r.trackName) === t) || list.find(ok);
+      if (hit) found = { url: hit.previewUrl, art: String(hit.artworkUrl100 || '').replace('100x100', '300x300') };
+    } catch (e) {
+      found = null;
+    }
+    song.found = found;
+    return found;
+  }
+
+  function setLinks() { /* the YouTube / Spotify links were removed */ }
+
+  // ---------- YouTube player (full songs) ----------
+  function loadApi() {
+    return new Promise((resolve, reject) => {
+      if (window.YT && window.YT.Player) return resolve();
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () { if (typeof prev === 'function') prev(); resolve(); };
+      const s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      s.onerror = () => reject(new Error('blocked'));
+      document.head.appendChild(s);
+      setTimeout(() => reject(new Error('timeout')), 12000);
+    });
+  }
+
+  function getPlayer() {
+    if (playerPromise) return playerPromise;
+    playerPromise = loadApi().then(() => new Promise(resolve => {
+      player = new YT.Player('msc-yt', {
+        width: '100%', height: '200',
+        playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+        events: { onReady: () => resolve(player), onStateChange: onYtState, onError: onYtError }
+      });
+    }));
+    playerPromise.catch(() => { playerPromise = null; });
+    return playerPromise;
+  }
+
+  function onYtState(e) {
+    if (!e) return;
+    if (e.data === 1) { setPauseLabel('Pause'); setNote('Playing the full song'); }
+    else if (e.data === 2) { setPauseLabel('Resume'); }
+    else if (e.data === 0) { setBar(100); setPauseLabel('Pause'); setNote('Song finished'); }
+  }
+
+  let previewWhy = '';
+  function onYtError(e) {
+    const idx = current;
+    if (idx < 0) return;
+    const code = e && e.data;
+    if (location.protocol === 'file:' || code === 153) previewWhy = 'YouTube error ' + code + ': open this page from a web address (http/https), not by double-clicking the file';
+    else if (code === 101 || code === 150) previewWhy = 'YouTube error ' + code + ': the video owner blocks playing it on other websites, use another upload of this song';
+    else if (code === 100) previewWhy = 'YouTube error 100: the video was removed or is private';
+    else previewWhy = 'YouTube error ' + code + ': check the video id';
+    setNote(previewWhy + '. Trying a 30-second preview instead.');
+    showVideo(false);
+    playPreview(idx, token);
+  }
+
+  function stopCurrent() {
+    try { if (audio) audio.pause(); } catch (e) { /* ignore */ }
+    try { if (player && player.stopVideo) player.stopVideo(); } catch (e) { /* ignore */ }
+  }
+
+  function ensureAudio() {
+    if (audio) return audio;
+    audio = new Audio();
+    audio.preload = 'auto';
+    audio.addEventListener('timeupdate', () => { if (mode === 'audio') setBar(audio.duration ? audio.currentTime / audio.duration * 100 : 0); });
+    audio.addEventListener('play', () => setPauseLabel('Pause'));
+    audio.addEventListener('pause', () => setPauseLabel('Resume'));
+    audio.addEventListener('ended', () => {
+      setBar(100);
+      if (session && shuffleOn && isAdmin()) requestNext();    // nonstop: the ESP32 picks the next song and task
+      else { session = false; setPauseLabel('Resume'); }
+    });
+    return audio;
+  }
+
+  function prefetchNext() { if (roundBag.length) findPreview(SONGS[roundBag[0]]); }
+
+  async function playPreview(idx, myToken) {
+    const song = SONGS[idx];
+    mode = 'audio';
+    setNote('Finding the song...');
+    const p = await findPreview(song);
+    if (myToken !== token) return;                      // a newer song took over
+    if (!p) {
+      el('msc-art').hidden = true;
+      failStreak++;
+      if (session && autoplayNow && failStreak < 3) {
+        setNote('No preview for this song, trying the next one...');
+        setTimeout(() => { if (myToken === token && session) playNextSong(); }, 300);
+      } else {
+        setNote('No preview found. Check the internet connection.');
+        session = false;
+      }
+      return;
+    }
+    failStreak = 0;
+    if (p.art) { el('msc-art').src = p.art; el('msc-art').hidden = false; }
+    const a = ensureAudio();
+    a.src = p.url;
+    if (!autoplayNow) {
+      setNote(armed ? 'Shuffle is off, so this song is waiting. Press Resume to play it, or turn Shuffle on.' : 'Song ready. Press Play song to hear it.');
+      setPauseLabel('Resume');
+      return;
+    }
+    try {
+      await a.play();
+      setNote(previewWhy || '');
+    } catch (e) {
+      session = false;
+      setNote('Press Resume once to allow sound.');
+      setPauseLabel('Resume');
+    }
+  }
+
+  // The ESP32 decides every new song + care task (buzzer first, then Blynk, then this dashboard).
+  // This dashboard only asks it for things: next song, pause, resume, shuffle on/off.
+  let nextWatch = null;       // if the ESP32 does not answer, a song is picked here so the music never stops
+  let statusAuto = null;      // shuffle state reported by the ESP32
+  function sendMusic(cmd) {
+    if (!isAdmin() || typeof state === 'undefined' || !state.client || !state.connected) return false;
+    try { state.client.publish('aquarium/cmd/music', cmd, { qos: 0 }); return true; } catch (e) { return false; }
+  }
+  function requestNext() {
+    clearTimeout(nextWatch);
+    if (!sendMusic('next')) { playNextSong(); return; }
+    nextWatch = setTimeout(() => { if (session) playNextSong(); }, 7000);
+  }
+
+  async function playSong(idx, task, autoplay, announce) {
+    const song = SONGS[idx];
+    const myToken = ++token;
+    clearTimeout(nextWatch);
+    autoplayNow = !!autoplay;
+    current = idx;
+    curTask = task || 'Music';
+    el('msc-task').textContent = 'Task: ' + curTask;
+    el('msc-song').textContent = song.title;
+    el('msc-artist').textContent = song.artist;
+    setBar(0);
+    previewWhy = '';
+    roundCount++;
+    prefetchNext();
+    stopCurrent();
+    const vid = videoFor(idx);
+    if (!vid) { showVideo(false); return playPreview(idx, myToken); }
+
+    mode = 'yt';
+    el('msc-art').hidden = true;
+    showVideo(true);
+    setNote(autoplayNow ? 'Starting the full song...' : 'Song ready. Press Resume to play it.');
+    let p;
+    try { p = await getPlayer(); } catch (e) {
+      if (myToken !== token) return;
+      showVideo(false);
+      setNote('YouTube could not load here. Use the links below.');
+      return;
+    }
+    if (myToken !== token) return;
+    const st = SONGS[idx].st || 0;
+    if (autoplayNow) p.loadVideoById({ videoId: vid, startSeconds: st }); else p.cueVideoById({ videoId: vid, startSeconds: st });
+  }
+
+  // The device (or the dashboard) can name the song; otherwise the shuffle picks it.
+  function playForTask(task, wanted, auto, announce) {
+    let idx = -1;
+    if (typeof wanted === 'number' && SONGS[wanted]) {
+      idx = wanted;
+    } else if (wanted) {
+      const w = norm(wanted);
+      idx = SONGS.findIndex(s => w.indexOf(norm(s.title)) >= 0 && w.indexOf(norm(s.artist)) >= 0);
+    }
+    newRound(idx, current);                              // a new task starts a new round of all songs
+    if (idx < 0) idx = roundBag.shift();
+    return playSong(idx, task, auto === undefined ? (isAdmin() && armed && shuffleOn) : auto, announce === true);
+  }
+
+  // ---------- buttons ----------
+  // The card has two buttons at first (Play song, Pause). Once music starts it shows Shuffle, Next song and Pause.
+  function enterMusicMode() {
+    el('msc-play').style.display = 'none';
+    el('msc-shuffle').style.display = '';
+    el('msc-next').style.display = '';
+    if (!shuffleOn) setShuffle(true);
+  }
+  function setShuffle(on) {
+    shuffleOn = on;
+    const b = el('msc-shuffle');
+    b.textContent = 'Shuffle: ' + (on ? 'on' : 'off');
+    b.classList.toggle('bp', on);
+    b.classList.toggle('bm', !on);
+  }
+
+  // A care task started (Start Care in Blynk, Feed now, Mark as cleaned ...).
+  // The music starts by itself with Shuffle on and the card follows the new task straight away.
+  function careTrigger(task, wanted) {
+    const label = task || 'Care task';
+    if (!isAdmin()) { playForTask(label, wanted, false); return; }   // viewers only see the song
+    enterMusicMode();
+    if (statusAuto !== null) setShuffle(statusAuto);
+    session = true;
+    playForTask(label, wanted, true);                    // the card switches to the new task and its song at once
+  }
+
+  el('msc-play').addEventListener('click', () => {
+    if (!isAdmin()) { setNote('Only an admin can control the music.'); return; }
+    armed = true;
+    enterMusicMode();
+    session = true;
+    if (current >= 0 && mode === 'audio' && audio && audio.src) {
+      autoplayNow = true;
+      audio.play().then(() => setNote('')).catch(() => { session = false; setNote('Press Resume once to allow sound.'); });
+    } else {
+      requestNext();                                     // nothing waiting yet: the ESP32 picks a task and song
+    }
+  });
+
+  el('msc-shuffle').addEventListener('click', () => {
+    if (!isAdmin()) { setNote('Only an admin can control the music.'); return; }
+    setShuffle(!shuffleOn);
+    sendMusic(shuffleOn ? 'shuffle_on' : 'shuffle_off');
+    setNote(shuffleOn ? '' : 'Shuffle is off. The song ends after this one.');
+  });
+
+  el('msc-next').addEventListener('click', () => {       // another song, same care task
+    if (!isAdmin()) { setNote('Only an admin can control the music.'); return; }
+    session = true;
+    requestNext();                                       // the ESP32 picks the next task and song
+  });
+
+  el('msc-pause').addEventListener('click', () => {      // the only way to stop the music
+    if (!isAdmin()) { setNote('Only an admin can stop the music.'); return; }
+    if (audio && audio.src && current >= 0) {
+      if (!audio.paused && !audio.ended) { session = false; clearTimeout(nextWatch); audio.pause(); setPauseLabel('Resume'); sendMusic('stop'); }
+      else {
+        session = true;
+        sendMusic('resume');
+        audio.play().then(() => setNote('')).catch(() => { session = false; setNote('Press Resume once to allow sound.'); });
+      }
+    } else {
+      enterMusicMode();
+      session = true;
+      requestNext();
+    }
+  });
+
+  setInterval(() => {                                    // progress bar for the YouTube player
+    if (mode !== 'yt' || !player || !player.getDuration) return;
+    try {
+      const d = player.getDuration();
+      if (d > 0 && player.getPlayerState() === 1) setBar(player.getCurrentTime() / d * 100);
+    } catch (e) { /* ignore */ }
+  }, 500);
+
+  // ---------- song links editor ----------
+  function renderEditor() {
+    el('msc-edit').innerHTML = SONGS.map((s, i) =>
+      '<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">' +
+      '<span style="flex:1 1 170px;font-size:13px;font-weight:700">' + (i + 1) + '. ' + s.artist + ' - ' + s.title + '</span>' +
+      '<input type="text" id="msc-in' + i + '" placeholder="' + (s.yt ? 'built-in link (paste to replace)' : 'paste YouTube link here') + '" value="' + String(saved[i] || '').replace(/"/g, '&quot;') + '" ' +
+      'style="flex:2 1 220px;min-height:36px;border:2px solid rgba(140,123,240,.3);border-radius:999px;padding:0 14px;font-family:inherit;font-size:13px;box-sizing:border-box;background:rgba(255,255,255,.8)">' +
+      '<span class="pill off" id="msc-st' + i + '" style="font-size:12px;padding:4px 10px">--</span>' +
+      '</div>').join('');
+    SONGS.forEach((s, i) => {
+      const input = el('msc-in' + i);
+      const mark = () => {
+        const has = !!videoFor(i);
+        const pill = el('msc-st' + i);
+        pill.className = 'pill ' + (has ? 'ok' : 'off');
+        pill.textContent = has ? 'full song' : 'preview only';
+      };
+      input.addEventListener('input', () => { saved[i] = input.value.trim(); persist(); mark(); });
+      mark();
+    });
+  }
+  renderEditor();
+  el('msc-det').style.display = 'none';                 // previews only, so no song-links editor
+
+  // ---------- triggers ----------
+  let loginAt = 0;
+  let seenFed = null;
+  let seenClean = null;
+  let subscribed = false;
+  let espDrives = false;      // true once the ESP32 sends task_seq (it then chooses every song)
+  let seq = null;
+
+  function onStatus(text) {
+    let d = null;
+    try { d = JSON.parse(text); } catch (e) { return; }
+    if (!d || typeof d !== 'object' || typeof d.task_seq !== 'number') return;
+    espDrives = true;
+    const wanted = Number.isInteger(d.song_id) && SONGS[d.song_id] ? d.song_id : undefined;
+    if (seq === null) {                                  // first status after connecting: show it, do not start a song
+      seq = d.task_seq;
+      if (wanted !== undefined) playForTask(d.task || 'Care task', wanted, false);
+      return;
+    }
+    if (d.task_seq === seq) return;
+    seq = d.task_seq;
+    if (typeof d.auto === 'boolean') statusAuto = d.auto;
+    careTrigger(d.task || 'Care task', wanted);
+  }
+
+  function onMessage(topic, buf) {
+    const text = String(buf);
+    if (topic === STATUS_TOPIC) { onStatus(text); return; }
+    if (topic !== CARE_TOPIC || Date.now() - loginAt < 4000) return;
+    let obj = null;
+    try { obj = JSON.parse(text); } catch (e) { obj = null; }
+    if (obj && typeof obj === 'object') careTrigger(obj.task || 'Care task', obj.song);
+    else careTrigger(text || 'Care task');
+  }
+
+  setInterval(() => {
+    if (typeof state === 'undefined' || !state.user) return;
+    if (!loginAt) {
+      loginAt = Date.now();
+      seenFed = state.lastFed ? +state.lastFed : null;
+      seenClean = state.lastCleaned ? +state.lastCleaned : null;
+    }
+    ['msc-play', 'msc-shuffle', 'msc-next', 'msc-pause'].forEach(id => {   // music controls are for admins only
+      el(id).disabled = !isAdmin();
+      el(id).style.opacity = isAdmin() ? '' : '0.5';
+    });
+    const quiet = Date.now() - loginAt < 4000;           // ignore retained messages at login
+
+    if (!espDrives) {                                    // without the ESP32 song info, fall back to these triggers
+      const fed = state.lastFed ? +state.lastFed : null;
+      if (fed !== seenFed) {
+        seenFed = fed;
+        if (!quiet && fed) careTrigger(TASKS[0]);
+      }
+      const cleaned = state.lastCleaned ? +state.lastCleaned : null;
+      if (cleaned !== seenClean) {
+        seenClean = cleaned;
+        if (!quiet && cleaned && Date.now() - cleaned < 10000) careTrigger(TASKS[3]);
+      }
+    }
+    if (!subscribed && state.client && state.connected) {
+      subscribed = true;
+      try {
+        state.client.subscribe(CARE_TOPIC, { qos: 1 });
+        state.client.on('message', onMessage);
+      } catch (e) { /* viewer accounts may not be allowed to subscribe */ }
+    }
+  }, 500);
+
+  window.AquaPulseMusic = { songs: SONGS, tasks: TASKS, playForTask: playForTask, nextSong: takeNext };
+})();
+</script>
+</body>
+</html>

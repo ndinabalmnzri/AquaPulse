@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "author": "AquaPulse",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -20,
+      "left": -230,
+      "attrs": {
+        "value": "512"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": 80,
+      "left": -230,
+      "attrs": {
+        "value": "150"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultra1",
+      "top": 190,
+      "left": -330,
+      "attrs": {
+        "distance": "6"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": -330,
+      "left": 190,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -235,
+      "left": 190,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -60,
+      "left": 220,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 45,
+      "left": 190,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel-ring",
+      "id": "ring1",
+      "top": 170,
+      "left": 200,
+      "attrs": {
+        "pixels": "16"
+      }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp1",
+      "top": 345,
+      "left": 200,
+      "attrs": {
+        "temperature": "26"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 380,
+      "left": 290,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 460,
+      "left": 215,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_heater",
+      "top": 290,
+      "left": -130,
+      "attrs": {
+        "color": "red",
+        "label": "Heater"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 300,
+      "left": -90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_fan",
+      "top": 370,
+      "left": -130,
+      "attrs": {
+        "color": "blue",
+        "label": "Fan"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 380,
+      "left": -90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:3V3",
+      "temp1:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:3V3",
+      "pot1:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:3V3",
+      "pot2:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:3V3",
+      "r1:2",
+      "red",
+      []
+    ],
+    [
+      "esp:5V",
+      "ultra1:VCC",
+      "orange",
+      []
+    ],
+    [
+      "esp:5V",
+      "servo1:V+",
+      "orange",
+      []
+    ],
+    [
+      "esp:5V",
+      "relay1:VCC",
+      "orange",
+      []
+    ],
+    [
+      "esp:5V",
+      "ring1:VCC",
+      "orange",
+      []
+    ],
+    [
+      "esp:5V",
+      "lcd1:VCC",
+      "orange",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "temp1:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "pot1:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "pot2:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "ultra1:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "btn1:2.r",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "servo1:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "bz1:1",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "relay1:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "ring1:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "lcd1:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:4",
+      "temp1:DQ",
+      "green",
+      []
+    ],
+    [
+      "esp:4",
+      "r1:1",
+      "green",
+      []
+    ],
+    [
+      "esp:35",
+      "pot1:SIG",
+      "blue",
+      []
+    ],
+    [
+      "esp:32",
+      "pot2:SIG",
+      "blue",
+      []
+    ],
+    [
+      "esp:27",
+      "ultra1:TRIG",
+      "purple",
+      []
+    ],
+    [
+      "esp:26",
+      "ultra1:ECHO",
+      "purple",
+      []
+    ],
+    [
+      "esp:15",
+      "btn1:1.l",
+      "gold",
+      []
+    ],
+    [
+      "esp:18",
+      "servo1:PWM",
+      "pink",
+      []
+    ],
+    [
+      "esp:19",
+      "bz1:2",
+      "pink",
+      []
+    ],
+    [
+      "esp:23",
+      "relay1:IN",
+      "pink",
+      []
+    ],
+    [
+      "esp:16",
+      "ring1:DIN",
+      "pink",
+      []
+    ],
+    [
+      "esp:21",
+      "lcd1:SDA",
+      "cyan",
+      []
+    ],
+    [
+      "esp:22",
+      "lcd1:SCL",
+      "cyan",
+      []
+    ],
+    [
+      "esp:13",
+      "r2:1",
+      "yellow",
+      []
+    ],
+    [
+      "r2:2",
+      "led_heater:A",
+      "yellow",
+      []
+    ],
+    [
+      "led_heater:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:14",
+      "r3:1",
+      "white",
+      []
+    ],
+    [
+      "r3:2",
+      "led_fan:A",
+      "white",
+      []
+    ],
+    [
+      "led_fan:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
