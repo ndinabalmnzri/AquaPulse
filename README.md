@@ -19,6 +19,7 @@ Built as a mini project for **CBS 2383 Internet of Things** (Sem 5), with IoT se
 <img width="1920" height="1080" alt="web-dashboard-3" src="https://github.com/user-attachments/assets/c99d685c-0d6b-4e4f-b8d1-7729a04decc4" />
 
 ### Wokwi simulation
+<img width="1920" height="1080" alt="wokwi" src="https://github.com/user-attachments/assets/ee507438-6309-4423-b102-97740c385681" />
 
 ---
 
